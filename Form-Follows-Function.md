@@ -6,7 +6,7 @@ The logic is simply this: The functionality of the program must have a higher pr
 
 You can have a minimalistic looking piece of crap that works perfectly then sculpt it into a thing of beauty later or you can waste time making mockup and not have a program that does anything.  This is important if you are at an event like a hackathon.  You're there to _make_ a program, _not market it_!
 
-The bottom line is this: Given a deadline to create something, you must put aside any marketing strategy and focus on just building something.  It won't matter if you have three guys who can code [iOS](Oh you have a Mac how cute) what you need three guy who know how to write code in [Python].
+The bottom line is this: Given a deadline to create something, you must put aside any marketing strategy and focus on just building something.  It won't matter if you have three guys who can code [iOS](Oh you got a Mac how cute) what you need three guy who know how to write code in [Python](Python).
 
 ## See Also
 * [DRY](Don't Repeat Yourself)
