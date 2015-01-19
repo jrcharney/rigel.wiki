@@ -13,3 +13,4 @@ TLDR: KISS
 * [TLDP](http://www.tldp.org/HOWTO/Man-Page/)
 * [LinuxHowTos](http://www.linuxhowtos.org/System/creatingman.htm)
 * [Jens Schweikhardt](http://www.schweikhardt.net/man_page_howto.html)
+* [Man page](https://wiki.archlinux.org/index.php/Man_page) - Arch Linux Wiki
