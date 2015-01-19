@@ -1,10 +1,13 @@
 ## The Software!
 
 ### Non-Git Sources
-* GCC - I was thinking clang, but I really like to stick with what I know and use GCC
+* [GCC](https://gcc.gnu.org/) - I was thinking clang, but I really like to stick with what I know and use GCC
 * [PERL](https://www.perl.org/get.html)
 * [Python](https://www.python.org/downloads/) - Just to be safe, download versions 2 _and_ 3.
 * [cURL](http://curl.haxx.se/download.html) - this should also include libcurl.
+
+* [X11](http://www.x.org/wiki/)
+* [FreeDesktop.org](http://www.freedesktop.org/wiki/)
 
 * CPython
 * CMake
