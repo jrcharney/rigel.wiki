@@ -3,7 +3,7 @@ __Rigel Linux__ is the parent distribution of both [Kang](Kang) and [Kodos](Kodo
 Rigel takes advangage of using a lot of projects from Github to create a [Slackware](Slackware Linux)-like [Linux From Scratch](Linux From Scratch) distribution.
 
 ## See Also
-* [Single-board computer)
+* [Single-board computer](Single-board computer)
 * [Kang](Kang)
 * [Kodos](Kodos)
 * [Slackware Linux](Slackware Linux)
