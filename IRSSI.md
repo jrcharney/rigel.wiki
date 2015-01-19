@@ -27,3 +27,4 @@ Coming soon.
 * [IRSSI homepage](https://www.irssi.org/)
 * [IRSSI script repository](http://scripts.irssi.org/)
 * [IRSSI on Github](https://github.com/irssi/irssi)
+* [IRSSI Powerline theme](https://github.com/darac/irssi-powerline) - a project on Github to make IRSSI look more line Vim's [Powerline](Powerline) theme.
