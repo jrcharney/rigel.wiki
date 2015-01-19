@@ -1,6 +1,6 @@
 __Vim__ is the must know text editor for [Linux](Linux) and usable for any other operating system because it is open source software.
 
-While everyone is entitled to their opinion on which text editor you should use (be it `emacs`, `nano`, `gedit`, etc.), Vim is how we role with [Rigel](Rigel).
+While everyone is entitled to their opinion on which text editor you should use (be it `emacs`, `nano`, `gedit`, etc.), Vim is how we roll with [Rigel](Rigel).
 
 ## Copypasta like a boss
 Here's what you need to know about a few vim commands:
