@@ -8,4 +8,5 @@ It is uncertain wether or not Kang will operate the same with Raspberry Pi model
 * [Raspberry Pi](Raspberry Pi)
 
 ## External Links
+* [Kang on Github](https://github.com/jrcharney/kang)
 * [Raspberry Pi website](https://www.raspberrypi.org/)
