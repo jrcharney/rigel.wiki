@@ -7,7 +7,7 @@ You should never push users to use the latest software unless it is absolutely n
 TLDR: KISS
 
 ## See Also
-* [KISS]
+* [KISS](KISS)
 
 ## External Sources
 * [TLDP](http://www.tldp.org/HOWTO/Man-Page/)
