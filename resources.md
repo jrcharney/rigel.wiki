@@ -1,13 +1,3 @@
-Thanks to Github, many resources that were scattered among different websites have found a common ground.
-
-The Rigel Linuxes will be Slackware-ish, in that you install theme from sources rather than binaries.  Slackware Linux borrowed quite a bit of BSD philosophy to create an amazing distro, but at the same time the Slackware guys have been a bit resistant to changes because of some of the changes in GNU governance.
-
-Personally, I don't give a care.  And would rather use this page to list all the resources that you'll probably want to collect off of Github.
-
-## Betcha didn't know
-* In many cases, downloading from source is equivalent to downloading a binary distro version of some software's lib and div packages which are often packaged separately.
-* Writing a [Linux man page](http://www.tldp.org/HOWTO/Man-Page/) is much more efficent than using Doxygen or some bloated wiki like help system that you'll never look at.  (It's the motivation as to why we use [Pasadena](https://github.com/jrcharney/pasadena) instead of Compton.
-
 ## The Software!
 
 ### Non-Git Sources
