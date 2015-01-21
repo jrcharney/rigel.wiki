@@ -33,8 +33,8 @@ OK, enough science and history.  Time for some programming!
 The general set up is we are going to need to use a machine with a CISC instruction set (which generally will have an i386 or x86_64 architecture) to create an __image file__ generally ending with `.iso`.  Basically this is creating an image that often would be mounted on optical media, but can also be mounted on a thumb drive or SD card. 
 
 ## See also
-* [Linux From Scratch]()
-* [Linux From Scratch in an Hour]()
+* [Linux From Scratch](Linux From Scratch)
+* [Linux From Scratch in an Hour](Linux From Scratch in an Hour)
 
 ## External Links
 * [Cross-compiling Linux From Scratch](http://trac.clfs.org/)
