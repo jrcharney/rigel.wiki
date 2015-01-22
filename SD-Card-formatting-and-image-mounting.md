@@ -134,4 +134,7 @@ You should find time to occasionally back up your file system image by using `dd
 
 
 ## External Links
+Mainly some ideas.
 * http://go.kblog.us/2012/10/disk-cloning-imaging-over-network-with.html
+* http://www.commandlinefu.com/commands/view/1868/watch-the-progress-of-dd
+* http://www.commandlinefu.com/commands/view/8708/watch-the-progress-of-dd
