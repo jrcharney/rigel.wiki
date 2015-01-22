@@ -130,8 +130,11 @@ If it works when plug it in, there should be what looks like a file system set u
 You should find time to occasionally back up your file system image by using `dd` to create a `.img` file then use something like `xz` to commpress it.
 
 1. Plug the microSD card into your card reader or adapter.  Close any windows that may show up.
-2. `dd if=/dev/sdd` bs="16M" | xz > bill_clinton.img.xz`  Do not do this with a live system! You will have a bad time!
+2. `dd if=/dev/sdd bs="16M" | xz > bill_clinton.img.xz`  Do not do this with a live system! You will have a bad time!
 
+## See Also
+* [[cross compiled](Cross-Compiling for the Cowardly Coder)
+* [Mounting devices manually](Mounting devices manually)
 
 ## External Links
 Mainly some ideas.
