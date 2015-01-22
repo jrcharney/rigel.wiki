@@ -1,5 +1,20 @@
+__URXVT__, or __RXVT-Unicode__, is a terminal emulator that supports 256 colors, is lightweight, and is manipulated by editing the `~/.Xresources` or `~/.Xdefaults` files.  Generally, tinkering with the `~/.Xdefaults` file works out OK before you finally set your permanent settings in the `~/.Xresources` after they are loaded with `xrdb`. 
+
+Most of URXVT's problems can be resolved by manipulating those two files.  However there are a few more important things to set if you need some guidance.
+
+My [Lunarize](https://github.com/jrcharney/lunarize) project has a good example of what the Xresource file should look like.
 
 ## How to fix things in URXVT
+
+### The Home and End keys capitalize things instead of jump to the beginning and end of lines.
+
+At first I though it was a [Vim](Vim) problem, but it was actually a URXVT problem.
+Add these two lines to get them working again.
+
+```
+URxvt*keysym.Home: \033[1~
+URxvt*keysym.End:  \033[4~
+```
 
 ### Stop making it blink when you hit something!
 In `~/.Xdefaults` set `URxvt*visualBell` to `false`.
@@ -7,3 +22,25 @@ In `~/.Xdefaults` set `URxvt*visualBell` to `false`.
 ```
 URxvt*visualBell: false
 ```
+
+### I can't see the contents of the URXVT window when I unfocus it!  Why isn't shading doing anything?
+
+The `URxvt*shading` setting is for _transparency_. The `URxvt*fading` setting is for _unfocused widows_.
+
+You will want to set the fading setting real low (say 20 or less) so that when you move away from that window, it dims instead of blacks out.
+
+```
+URxvt*shading: 20
+```
+
+I've provided a who lot of explaination inside my Xresources file in the Lunarize project.
+
+TODO: Answer more questions later.
+
+## See also
+* [Xresources](Xresources)
+* [Pasadena](Pasadena)
+* [Lunarize](Lunarize)
+
+## External Links
+* http://crunchbang.org/forums/viewtopic.php?id=9935
