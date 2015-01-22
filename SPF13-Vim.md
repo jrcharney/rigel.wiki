@@ -44,7 +44,7 @@ highlight NonText ctermbg=none          " Ditto for nontext
 highlight clear SignColumn              " Signcolumn should match the background
 highlight clear LineNr     " Current line number row will have the same background color in relative mode
 " highlight clear CursorLineNr  "Remove highlight color from the current line number. (Let's keep that.)
-highlight CursorLine term=bold cterm=bold guibg=Grey40   # bold the current line and use a grey bkgnd
+highlight CursorLine term=bold cterm=bold guibg=Grey40   " bold the current line and use a grey bkgnd
 
 set nu                                  " show the line numbers
 set noincsearch                         " Don't highlight search as you type. (Vim users use RegEx!)
@@ -52,6 +52,13 @@ set nolist                              " Don't show list characters
 set wrap                                " Wrap long lines.  This can stay. Though I'd like to tweak it.
 set noexpandtab                         " Don't expand tabs to spaces
 ```
+
+## How do I get 256 colors?
+That's more of a [Bash](Bash) question.  It's still relevant to Vim though.
+
+## Home and End keys don't work.
+
+I'll have to get back to you on that.  This might be a Bash issue too if you changed your terminal.  I'm looking into it.
 
 ## See also
 * [Vim](Vim)
