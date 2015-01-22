@@ -148,3 +148,4 @@ Mainly some ideas.
 * http://askubuntu.com/questions/491082/steps-to-create-dd-image-file-from-usb-and-restore-image-to-a-different-usb
 * https://wiki.archlinux.org/index.php/disk_cloning
 * http://elinux.org/RPi_Resize_Flash_Partitions
+* http://archlinuxarm.org/forum/viewtopic.php?f=31&t=3119&start=20
