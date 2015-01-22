@@ -149,3 +149,4 @@ Mainly some ideas.
 * https://wiki.archlinux.org/index.php/disk_cloning
 * http://elinux.org/RPi_Resize_Flash_Partitions
 * http://archlinuxarm.org/forum/viewtopic.php?f=31&t=3119&start=20
+* http://elinux.org/RPi_Easy_SD_Card_Setup
