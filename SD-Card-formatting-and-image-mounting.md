@@ -138,3 +138,6 @@ Mainly some ideas.
 * http://go.kblog.us/2012/10/disk-cloning-imaging-over-network-with.html
 * http://www.commandlinefu.com/commands/view/1868/watch-the-progress-of-dd
 * http://www.commandlinefu.com/commands/view/8708/watch-the-progress-of-dd
+* http://www.thegeekstuff.com/2010/10/dd-command-examples/
+* http://askubuntu.com/questions/491082/steps-to-create-dd-image-file-from-usb-and-restore-image-to-a-different-usb
+* https://wiki.archlinux.org/index.php/disk_cloning
