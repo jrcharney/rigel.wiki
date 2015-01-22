@@ -14,6 +14,45 @@ __SPF13-Vim__ is a suite of [Vim](Vim) plugins that
 ## Things you can fix and how to fix them
 Coming soon.  Might just rename this "SPF Serenity".
 
+### Airline doesn't show Powerline style symbols and chevrons
+See my [Airline](Airline) page on how to fix that.
+
+### List mode is enabled, tabs are converted to spaces, hidden characteers are showing, Dogs and Cats are living together! Utter chaos!
+
+Let's fix most of the madness.  Open `~/.vimrc.local`.  If it doesn't exist, create it.  If you need help, try using another text editor like `nano`, `gedit`, or `leafpad`.
+
+```vim
+set nocompatible                        " I use this anyway. This should be the first setting set.
+set shell=/bin/bash                     " Set the default shell to bash instead of sh
+
+set background=dark                     " Use a dark background so the color scheme uses bright syntax
+filetype plugin indent on               " Automatically detect file types
+syntax on                               " Enable syntax highlighting
+set mouse=""                            " Disable the mouse.  Great vim users use keyboard commands!
+set mousehide                           " Hide the cursor while typing
+scriptencoding utf-8                    " Set encoding to Unicode
+
+colorscheme jellybeans                  " Use some other theme that ISN'T solarized. Jellybeans is good.
+
+set tabpagemax=15             " Allow up to 15 tabs to be open in a session. Some people set this to 20.
+
+set showmode      " Show the current mode in status line. (TODO: Is this still need if Airline is used?)
+set cursorline                          " Highlight the current line
+
+highlight Normal ctermbg=none           " Allow transparent background for normal text
+highlight NonText ctermbg=none          " Ditto for nontext
+highlight clear SignColumn              " Signcolumn should match the background
+highlight clear LineNr     " Current line number row will have the same background color in relative mode
+" highlight clear CursorLineNr  "Remove highlight color from the current line number. (Let's keep that.)
+highlight CursorLine term=bold cterm=bold guibg=Grey40   # bold the current line and use a grey bkgnd
+
+set nu                                  " show the line numbers
+set noincsearch                         " Don't highlight search as you type. (Vim users use RegEx!)
+set nolist                              " Don't show list characters
+set wrap                                " Wrap long lines.  This can stay. Though I'd like to tweak it.
+set noexpandtab                         " Don't expand tabs to spaces
+```
+
 ## See also
 * [Vim](Vim)
 * [Bash](Bash)
@@ -24,7 +63,7 @@ Coming soon.  Might just rename this "SPF Serenity".
 * [PHP](PHP)
 * [Python](Python)
 * [Ruby](Ruby)
-* [Powerline](Powerline)
+* [Airline](Airline)
 
 ## External Links
 * [SPF13-Vim on Github](https://github.com/spf13/spf13-vim)
