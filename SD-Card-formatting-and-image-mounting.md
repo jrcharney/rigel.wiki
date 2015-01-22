@@ -132,6 +132,9 @@ You should find time to occasionally back up your file system image by using `dd
 1. Plug the microSD card into your card reader or adapter.  Close any windows that may show up.
 2. `dd if=/dev/sdd bs="16M" | xz > bill_clinton.img.xz`  Do not do this with a live system! You will have a bad time!
 
+## Partition Expansion
+TODO: This section is under construction
+
 ## See Also
 * [cross compiled](Cross-Compiling for the Cowardly Coder)
 * [Mounting devices manually](Mounting devices manually)
@@ -144,3 +147,4 @@ Mainly some ideas.
 * http://www.thegeekstuff.com/2010/10/dd-command-examples/
 * http://askubuntu.com/questions/491082/steps-to-create-dd-image-file-from-usb-and-restore-image-to-a-different-usb
 * https://wiki.archlinux.org/index.php/disk_cloning
+* http://elinux.org/RPi_Resize_Flash_Partitions
