@@ -9,3 +9,6 @@ I was even foolish enough to `xrdb solarized` for some other project that would 
 The whole point: I like using a black background, that is slightly transparent that uses the usual colors used for any UNIX or Linux system such that my ASCII art doesn't hid in the background.
 
 In Rigel, you will see that it's OK to have 256 colors, but don't mess with the Original 16 for matters like this.
+
+## See Also
+* [Lunarize](Lunarize)
