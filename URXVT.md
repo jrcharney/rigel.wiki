@@ -39,8 +39,16 @@ TODO: Answer more questions later.
 
 ## See also
 * [Xresources](Xresources)
+* [Bash](Bash)
 * [Pasadena](Pasadena)
 * [Lunarize](Lunarize)
 
 ## External Links
 * http://crunchbang.org/forums/viewtopic.php?id=9935
+* http://www.askapache.com/linux/rxvt-xresources.html
+* https://code.google.com/p/joeldotfiles/source/browse/trunk/256colors2.pl - A perl script for testing out 256 colors.
+* http://manpages.ubuntu.com/manpages/hardy/man1/rxvt.1.html
+* http://ctkarch.org/documentation/tutorials/tuto.php?page=urxvt-transpa.xml
+* https://talpadk.wordpress.com/2014/03/22/a-fast-and-beautiful-terminal/
+* https://wiki.archlinux.org/index.php/rxvt-unicode
+* https://wiki.archlinux.org/index.php/Home_and_End_keys_not_working
