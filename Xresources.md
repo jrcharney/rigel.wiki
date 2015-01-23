@@ -27,6 +27,8 @@ xrdb -query -all > ~/.Xresources.backup
 ## See Also
 * [X11](X11)
 * [URXVT](URXVT)
+* [Bash](Bash)
 
 ## External Links
 * [Xresources](https://wiki.archlinux.org/index.php/Xresources) on the Arch Linux Wiki
+* http://www.tldp.org/HOWTO/XWindow-User-HOWTO/moreconfig.html
