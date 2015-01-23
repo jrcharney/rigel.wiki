@@ -52,3 +52,7 @@ TODO: Answer more questions later.
 * https://talpadk.wordpress.com/2014/03/22/a-fast-and-beautiful-terminal/
 * https://wiki.archlinux.org/index.php/rxvt-unicode
 * https://wiki.archlinux.org/index.php/Home_and_End_keys_not_working
+* https://wiki.archlinux.org/index.php/Xterm - A lot of Xterm features are used in RXVT and URXVT
+* http://lukas.zapletalovi.com/2013/07/hidden-gems-of-xterm.html
+* https://engineering.purdue.edu/ECN/Support/KB/Docs/UsingTheXdefaultsFil
+* https://wiki.archlinux.org/index.php/X_resources
