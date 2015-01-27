@@ -156,6 +156,8 @@ These instructions assume you have that done and that you don't have an SD card 
 10.  When the `dd` reports that can't write to the the disk anymore (that is, it shows a message like ` dd: error writing ‘/dev/sdd’: No space left on device`, you terminate the `watch` command with a `Control+C`.
 11. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
 
+If for some reason the block device doesn't mount up again after a wipe, you may have to (mount the device manually](https://github.com/jrcharney/rigel/wiki/Mounting%20devices%20manually).
+
 ### dd is DEATHLY DANGEROUS!
 
 As I had previously stated, the very dangerous dd command.  Misuse of this command will and can format the hard drive.  Even a typo could wipe out some other drive EVEN YOUR HARDDRIVE if you are not careful.  
