@@ -153,7 +153,15 @@ These instructions assume you have that done and that you don't have an SD card 
 7. Assuming you have `tmux` running, `Control+B "` to split the screen in half. Youcan bounce between these windows using `Control+B` followed by the Up or Down arrow keys.  Keep in mind, this happens if you do the arrow commands immediately following the `Control+B`.
 8. In one of the two windows (prefereably the top window which you can go to using the tmux commanD `CTRL+B Up_arrow`), execute `sudo dd if=/dev/zero of=/dev/sdd bs=4M &` This is probably the most dangerous step, but I'll explain why at the bottom.  Basically, we are telling `dd` ("disk destroyer" as some people call it") write a bunch of zeros as the input file and it will write that to output file which is the entire disk obliterating any partitions on it.  The ampersand (`&`) tells the computer to run this in the background.
 9. In the next window frame (using tmux command `CTRL+B Down_Arrow`), execute `watch -n5 'sudo pkill -USR1 -n -x dd'`.  This will trigger the output in the other window to show message update every few minutes on how the `dd` command is doing.  (NOTE: If you run this command and the line wrapping looks funky, it may have something to do with your terminal settings, it's because you executed it in the same window frame as the previous `dd` command.  See [256color Terminals](256color Terminals) on what we can do to fix that.) Do not add an ampersand to the end of this command.
-10.  When the `dd` reports that can't write to the the disk anymore (that is, it shows a message like ` dd: error writing ‘/dev/sdd’: No space left on device`, you terminate the `watch` command with a `Control+C`.
+10.  When the `dd` reports that can't write to the the disk anymore (that is, it shows a message like ` dd: error writing ‘/dev/sdd’: No space left on device`, you terminate the `watch` command with a `Control+C`.  Alternatively, if you haven't seen the "No space left on device" message, but do see something like this (with a 32GB microSD card, btw), you might be OK to CTRL+C.
+```
+863+1 records in
+863+1 records out
+3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
+863+1 records in
+863+1 records out
+3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
+```
 11. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
 
 If for some reason the block device doesn't mount up again after a wipe, you may have to [mount the device manually](https://github.com/jrcharney/rigel/wiki/Mounting%20devices%20manually).
