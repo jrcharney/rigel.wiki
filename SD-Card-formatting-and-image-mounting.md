@@ -92,7 +92,7 @@ These instructions assume you have that done and that you don't have an SD card 
 
 1. `ls -l /dev/sd*` to list the block devices that are storage devices.
 2. `df -h` to list the file partitions that are mounted.
-3. Insert the microSD card into your computer via a microSD card read or an SD Card adapter or USB adapter that will allow access the microSD card.  If a window opens close it.
+3. Insert the microSD card into your computer via a microSD card read or an SD Card adapter or USB adapter that will allow access the microSD card.  If any new windows open, close them.
 4. Repeat steps 1 and 2 but take note of any new devices or partitions in that list.  We'll call the device that shows up `/dev/sdd` and the first partition (if there is one) `/dev/sdd1`.  If there is a `/dev/sdd2`, this device will likely need to be formatted first or you will need to use a different microSD card.  If you have a used card that you are willing to format, continue to step 5.
 5. `sudo umount /dev/sdd*` to unmount all partitions on `/dev/sdd` and/or the device itself. But don't remove the microSD card.  Take note that `umount` is spelled with only one "n" in it.
 6. Repeat steps 1 and 2 again. The `df` command will not show `/dev/sdd` or any of its partitions (if there were any), but the `ls` command will still show `/dev/sdd` as well as any of its partitions (if there are any) still in the `/dev/` directory.
