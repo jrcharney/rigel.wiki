@@ -155,18 +155,20 @@ These instructions assume you have that done and that you don't have an SD card 
 9. In the next window frame (using tmux command `CTRL+B Down_Arrow`), execute `watch -n5 'sudo pkill -USR1 -n -x dd'`.  This will trigger the output in the other window to show message update every few minutes on how the `dd` command is doing.  (NOTE: If you run this command and the line wrapping looks funky, it may have something to do with your terminal settings, it's because you executed it in the same window frame as the previous `dd` command.  It's OK, but you should have run the `dd` and the `watch` commands in two different frames in tmux.  Also, do not add an ampersand to the end of this command, you'll need it to run in the foreground anyway.
 10.  When the `dd` reports that can't write to the the disk anymore (that is, it shows a message like ` dd: error writing ‘/dev/sdd’: No space left on device`, you terminate the `watch` command with a `Control+C`.  Alternatively, if you haven't seen the "No space left on device" message, but do see something like this (with a 32GB microSD card, btw), you might be OK to CTRL+C.
 
-```
+   ```
 863+1 records in
 863+1 records out
 3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
 863+1 records in
 863+1 records out
 3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
-```
+   ```
 
 11. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
 
 If for some reason the block device doesn't mount up again after a wipe, you may have to [mount the device manually](https://github.com/jrcharney/rigel/wiki/Mounting%20devices%20manually).
+
+Also, if `dd` is still running, be sure to kill it. (`sudo kill -9 <pid of the dd command>`)
 
 ### dd is DEATHLY DANGEROUS!
 
