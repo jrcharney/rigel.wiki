@@ -16,23 +16,6 @@ Namely, add this line at the top of `~/.bashrc` (but after the header comments),
 
 It might be important to brows the directories inside `/usr/share/terminfo/` first to see what is available.  Check the `s/` and `x/` (specifically anything starting with `xt`) directories in that directory.
 
-## Line Wraping Issue
-While running `watch -n5 'sudo pkill -USR1 -n -x dd'` after upgrading my terminal from `xterm` to `xterm-256color`, I found that my output looked like this
-
-```
-4613+0 records in
-                4613+0 records out
-                                  19348324352 bytes (19 GB) copied, 2030.13 s, 9.5 MB/s
-```
-
-instead of this
-
-```
-4613+0 records in
-4613+0 records out
-19348324352 bytes (19 GB) copied, 2030.13 s, 9.5 MB/s
-```
-
-This may have something to do with which terminal I am using.  In this next section I notice the three most recognized settings have 256 colors.
-
 ## screen-256color vs. xterm-256color vs. xterm+256color
+
+TODO: Finish this page.
