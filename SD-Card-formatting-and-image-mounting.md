@@ -84,6 +84,60 @@ none                     tmpfs     100M   60K  100M   1% /run/user
 
 Generally, an SD card will use the `vfat` filesystem type, although the image will write an `ext4` filesystem on it.
 
+### Other commands worth checking out
+Another command that some people use to see what is on a device, be it mounted or not, is `fdisk`
+
+```
+$ sudo fdisk -l
+
+WARNING: GPT (GUID Partition Table) detected on '/dev/sda'! The util fdisk doesn't support GPT. Use GNU Parted.
+
+Disk /dev/sda: 1000.2 GB, 1000204886016 bytes
+255 heads, 63 sectors/track, 121601 cylinders, total 1953525168 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0x00000000
+
+   Device Boot      Start         End      Blocks   Id  System
+/dev/sda1               1  1953525167   976762583+  ee  GPT
+
+Disk /dev/mapper/ubuntu-root: 991.2 GB, 991151783936 bytes
+255 heads, 63 sectors/track, 120500 cylinders, total 1935843328 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0x00000000
+
+Disk /dev/mapper/ubuntu-root doesn't contain a valid partition table
+
+Disk /dev/mapper/ubuntu-swap_1: 8547 MB, 8547991552 bytes
+255 heads, 63 sectors/track, 1039 cylinders, total 16695296 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0x00000000
+
+Disk /dev/mapper/ubuntu-swap_1 doesn't contain a valid partition table
+
+Disk /dev/sdd: 31.2 GB, 31167873024 bytes
+64 heads, 32 sectors/track, 29724 cylinders, total 60874752 sectors
+Units = sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0x00000000
+
+Disk /dev/sdd doesn't contain a valid partition table
+```
+
+I'm not a fan of `fdisk`, especially with the whole `WARNING: GPT (GUID Partition Table) detected on '/dev/sda'! The util fdisk doesn't support GPT. Use GNU Parted.` message.  The Ubuntu forums has a [thread dedicated](http://ubuntuforums.org/showthread.php?t=1952953) to what that means. (What is really means is that they want you to use `gdisk` which is another version of `fdisk`, which I've never used.)
+
+It is OK if `fdisk` reports that a disk doesn't contain a valid partition table.  `fdisk` is supposed to show partitions by the partitions' block addresses.  If you need to think about what a block address is, think of your hard drive as a sky scrapper that his home to several large companies, and think of each company as a partition. A company (partition) is located within a specific set of consecutive floors.  Some companies may have empty floors (empty disk space) while some floors are occupied (used disk space).  This does happen in real life by the way.
+
+For instance, much of the new One World Trade Center in New York is unoccupied as of 2015.  Thus, think of those empty floors empty disk partitions.  The only time it is OK to partition a partition is of that partition is BLANK!  __Never__ repartition a partition that is occupied with data.  You will lose it or you won't be able to access that partition.  And __definitely do not__ partition the harddrive you are currently using unless you don't want it to work ever again...or at least not function properly.
+
+Partitioning is not a task for new users, and you would be better off only experiementing with it with blank data.
+
 ## Wiping a (micro)SD Card
 
 If you have your image file ready, and the SD card that you had was previously used, it might be a good idea to wipe it first.  I hightly recommend doing this inside a terminal (GNOME Terminal, KTerm, [URXVT](URXVT), etc.) running a terminal multiplexer program such as [tmux](Tmux) first.  This will be important later when we use a `kill` command to check on the status of the system wipe.
