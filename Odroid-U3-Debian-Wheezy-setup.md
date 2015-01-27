@@ -1,0 +1,94 @@
+As much as Rigel, and especially Kodos, is supposed to be a different distro from ODroid's Debian Wheezy distro, sometimes you still need to know what to do when you are starting over again.
+
+The Odroid U3 is a SBC with 16x more CPU power than the Raspberry Pi B+.  With a 1.7GHz Samsung Exynos 4412 Quad Core processor and 2 GB DRAM, it is totally worth paying the $35 if you get if shipped from Korea. (The shipping might be cheaper now that there are distributors in the EU, US, and UK now.)  The praises of this credit-card-size device are worth repeating.
+
+The only thing
+
+1. [Burn Debian Wheezy to SD Card](SD Card formatting and image mounting).
+2. Plug the SD card into the Odroid.
+3. Boot it up.
+4. Login. The default user name is "odroid" and the default password is "odroid".  Your system will log you into an LXDE session.  We'll eventually change this to Fluxbox later.
+5. If you have a Wifi Dongle and a wireless network, plug it in!  I highly recommend setting up WiFi first so you aren't tethered to a modem just to do the rest of this.  (Conspire to unwire!)
+6. Click on the Wifi bars icon if it shows up.  If it doesn't try unplugging and replugging it in. Then left click on the bars icon, select the local Wifi network you are familiar with, and enter the password.  (BTW, if your password on you Wifi modem is "admin", change your modem password! And don't make it something easy for outsiders to guess, but do write it down!  Most password cracks are single-word dictionary hacks.  So Always use more than one word and add a number between 10 and 1000.  I should probably move this password discussion to another page.)
+7. Open up a terminal and run `odroid-utility.sh` to download the latest headers.  Since I'm using an Odroid U3+ (which if you have a U3 or a U3+, will still use the same software as the U2), this program that mdrjr created will look for Debian Wheezy packages espeically if they have an armhf architecture.  Don't let a different architecture discourage you from installing new software.  If anything you can compile software from source and try to see if it runs on the odroid later.
+8. A textual user interface should show up.  Let's start with option number 1: HDMI configuration. Select 1 then enter.  There are several ways to configure HDMI.  If you are using a Motorola Atrix Lapdock, select option 5 (`1280x720 (720p) Using generic timings (NO-EDID)`) then press enter to select OK and press enter again to select OK again.  The pitfall with using this is that you won't have sound working.  (I still need to tak to mdrjr about this.)  The good new is that everything will look right.
+9. Update your Kernel and firmware.  That's item 2. Select it and press enter.
+10. Select item 1 Update Kernel and press enter. Wait for the update to complete. Then press enter.
+11. Install the firmware files. Item number 2. Select it and press enter.  The firmware files are in `/lib/firmware`. Wait for this to complete.  Then press enter.
+12. Update boot scripts. Item 3.  Select it and press enter. Wait. Then press enter.
+13. Update udev rules. Item 4. This should update how Odroid uses its drivers, especially the Mali video drivers.  Select it and press enter. Wait (if you need to). Then press enter.
+14. Update the bootloader. Item 5. Select it and press enter. Since you booted from an SDcard (microSD more precisely) select yes then press enter. Wait. Then press enter.
+15. Select item 6 to return to the main menu. Press enter.
+16. Resize your root partition. Item 4.  If you didn't notice, your SD card only allocated about 4GB of space for your system.  This option expands the root partition so you can use the rest of it.  (By the way, If you're wondering why we aren't selecting item 3 it is because we won't be installing XBMC, since this is Debian.)  Select yes.  You're root partition is mounted on `/dev/mmcblk0p2` in case you are wondering.  Rootfs should now be extended. Press enter.
+17. Select Xorg On/Off. Item 5. Enable Xorg. Item 1. Press enter.  This will enable the use of the X11.  It was on by default but it's just nice to have it on.
+18. Select Rebuild Xorg DDX. Item 6.  This should fix any ABI errors and update Mali. Press enter. Wait.  This should build Mali DDX and any binaries.  Something about `/root/armsoc-update-<timestamp>.txt`, look it up later. Press enter when it is done.
+19. Change the host name. Item 7. Press enter.  Read the prompt.  Press enter. Change your hostname, which is really the name of your computer. The default is `odroid-wheezy`. Press enter.
+20. Press right arrow twice to select exit. You'll get a message saying that you'll need to reboot for the changes to take effect but we're not done yet.  Press enter.
+21. Change your password. If you need help thinking of one, you can do this later.  Just remember to change the password for both your regular user name (odroid) and the adminstrator account (root).  The default passwords for both accounts are `odroid`.  To change passwords, us eht `passwd` program.  (TODO: What about user names?)
+22. Change your timezone. There are two things that the Odroid Utility script does not cover that are very important.  The first being time zone the second keyboard set up. In this step, we deal with that first issue. `sudo dpkg-reconfigure tzdata`. Enter your password.  Select your geographic area.  If you live in the United States, scroll down to `US`.  Select the time zone local to your area.  Since I am in St. Louis, Missouri, I'll select `Central`. (UTC-6/UTC-5 during DST). Press enter.  The time should now be set.  LXDE might not recognize that change yet, or it might take a minute.  It should definitely after restart.
+23. Change your keyboard. This one is really important because the default keyboard is set up to use some weird British layout.  (In America, SHIFT+2 = @).  In this step, I've chosen to the English (US) keyboard with the International AltGr keys so I can add accent marks so I can type words in French and Spanish like-a-boss! `sudo dpkg-reconfigure keyboard-configuration`.  Select `Generic 105-key (Intl) PC` and press enter. If you are seeing nothing but settings for UK keyboards, select `Other` then press enter. Now you can select a country of origin for the keyboard.  Scroll down and select `English (US)` if you are in the United States then press enter.  A new list of keyboard layouts should now appear. Let's scroll to `English (US) - English (international AltGr dead keys)` then press enter.  This will allow us to use the Right Alt Key, also known as the Alt Greater (AltGr) key to combine accent characters with specfic letters or to use alternate letters.  Generally, you will get the n-tidle if you press AltGr+n.  Adding SHIFT will make it uppercase.  For vowels in this layout, the accute symbols used with Mexican Spanish are made available automatically if you press AltGr with a vowel letter key.  For the next prompt, the key we want to act as AltGr should be AltGr, so we can select `The default for the keyboard layout` and press enter. The next prompt asks if we want to assign a Compose key (a.k.a. Multi_key).  This isn't the same as the `Meta` key that some people have considered the Window key on a windows keyboard.  The Compose key will not work in the text console in Unicode mode.  It is also not the same as our AltGr key we are using for special characters, although it could be used for other characters that do not show up using the AltGr hack.  The prompt says that we can input composite characters using `CTRL+period`.  For now let's select `No compose key` and press enter.  The last prompt asks if we want to use `CTRL+ALT+Backspace` to terminate X11.  Select `No` and press enter.  That concludes keyboard setup. 
+
+
+10. Disable screen saver.
+11. Set the terminal configuration
+11. Install tmux from source.
+12. Install vim from source.
+11. Get MATE installed to use GNOME like components.
+12. Get Fluxbox installed to use as GUI.
+13.
+
+Is SSH installed?
+
+TODO: How do you change usernames in Linux?
+Disable Screen Savers
+
+Create the following folders in your home directory and use them for the following purporses
+* Audio - Sound projects of your own, or recordings.
+* Books - Store PDF or DJVU files that contain digital versions of books.
+* Music - Music, mainly that which you didn't create.
+* Documents - Office documents, text files, work stuff.
+* Downloads - All that junk you like to Save As from the web.  Software packages probably should go in the Software folder.  You should put the photos you took in the Photos folder.
+* Photos - Photos you took.  You should probably leave the ones that you didn't take in the Downloads folder.
+* Projects - A place to download your Github or Bitbucket projects.  Other people's projects should go in Software, unless you fork them.
+* Sandbox - Try out code here
+* Software - Software you have installed, namely anything that will find itself installed in `/usr/local` or `/opt` later.  If you download stuff from Github or Bitbucket, create a folder first containing the software you plan on downloading that uses the user name of the person who made that software.  This will entsure that if two software developers each creates a 'fonts' project, one will not overwrite the other.
+* Torrents - Stuff you picked up from a Bit Torrent website...you pirate you. ;-)
+* Videos - Video projects of your own
+
+There are other folders that will be created that we'll talk about later.
+
+## Use your own Tmux not Odroids.
+Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security check in the mail.  We need to uninstall and use a newer version.
+
+You can check to see what is currently installed by typing
+```
+dpkg --list | grep -i '<query>'
+```
+where `<query>` is the string you are looking for. `ii` means that that software is installed.
+
+Use The version of [Tmux from Sourceforge](http://tmux.sourceforge.net/) rather than the one that comes with Odroid.
+1. `sudo apt-get remove tmux`
+2. We need to install Libevent and Ncurses.  Do not uninstall the existing ncurses stuff as that us being used for something vital for the system that needs them.  Ours will be used for something much nicer.
+```
+# libevent is required for tmux
+curl -SL https://sourceforge.net/projects/levent/files/libevent/libevent-2.0/libevent-2.0.22-stable.tar.gz | tar xzv
+cd libevent-2.0.22-stable/
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+# ncurses is requires for tmux
+curl -SL ftp://invisible-island.net/ncurses/ncurses.tar.gz | tar xzv
+cd ncurses-5.9/
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+# Tmux the terminal multiplexer
+curl -SL http://sourceforge.net/projects/tmux/files/tmux/tmux-1.9/tmux-1.9a.tar.gz/download | tar xzv
+tmux-1.9a
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+# rxvt-unicode (urxvt)
+curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.21.tar.bz2 | tar xjv
+rxvt-unicode-9.21
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+
+```
