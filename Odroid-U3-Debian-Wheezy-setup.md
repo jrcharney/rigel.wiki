@@ -93,6 +93,31 @@ force_color_prompt=yes
 ```
 Save the changes (`CTRL+O`) then exit (`CTRL+X`), then close the console then reopen it.
 
+## Install Perl 5
+Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
+
+I know what you are thinking "There's already perl installed.  It's installed by default."  True, but check the version, and find out where is `perl` or even `perl5`
+
+```
+curl -SL http://www.cpan.org/src/5.0/perl-5.20.1.tar.gz | tar xzv
+cd perl-5.20.1
+./Configure -des -Dprefix=/usr/local
+make && make test && sudo make install
+```
+
+## Install URXVT
+
+URXVT requires perl 5. If you haven't done that yet go back to the previous section.
+```
+# rxvt-unicode (urxvt)
+# TODO: perl needs to be upgraded before rxvt-unicode is installed. (why don't we have perl 5.20?)
+curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.21.tar.bz2 | tar xjv
+rxvt-unicode-9.21
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+
+```
+
 ## Use your own Tmux not Debian's.
 Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security check in the mail.  We need to uninstall and use a newer version.
 
@@ -144,27 +169,4 @@ mkdir tpope/
 cd tpope/
 git clone https://github.com/tpope/vim-pathogen.git
 cd vim-pathogen/
-```
-
-## Install URXVT
-
-For some reason, URXVT requires perl 5.  Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
-
-I know what you are thinking "There's already perl installed.  It's installed by default."  True, but check the version, and find out where is `perl` or even `perl5`
-
-```
-curl -SL http://www.cpan.org/src/5.0/perl-5.20.1.tar.gz | tar xzv
-cd perl-5.20.1
-./Configure -des -Dprefix=/usr/local
-make && make test && sudo make install
-```
-
-```
-# rxvt-unicode (urxvt)
-# TODO: perl needs to be upgraded before rxvt-unicode is installed. (why don't we have perl 5.20?)
-curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.21.tar.bz2 | tar xjv
-rxvt-unicode-9.21
-./configure && make && sudo make install && sudo ldconfig
-cd ..
-
 ```
