@@ -1,4 +1,4 @@
-__.Xresources__ is a file used to set preferences on [X11] and software like [URXVT].
+__.Xresources__ is a file used to set preferences on [X11](X11) and software like [URXVT](URXVT).
 
 The file __.Xdefaults__ is also still used but is considered obsolete.  Still, it is useful if you want to try stuff out before committing setting to `xrdb` and many of the settings made in `~/.Xdefaults` will have a higher precedence over the settings applied to `xrdb` by `~/.Xresources`.
 
@@ -28,6 +28,7 @@ xrdb -query -all > ~/.Xresources.backup
 * [X11](X11)
 * [URXVT](URXVT)
 * [Bash](Bash)
+* [Tmux](Tmux)
 
 ## External Links
 * [Xresources](https://wiki.archlinux.org/index.php/Xresources) on the Arch Linux Wiki
