@@ -117,6 +117,7 @@ cd ..
 ```
 
 TODO: Before we run this we need to get [~/.XResources](XResources) set up!
+TODO: Also, there was something about urxvt-perls I saw eariler, find out what that is. It sounds like it could add functionality to urxvt.
 
 This program will be run as `urxvt`.  When we get Fluxbox installed, use it as your default Terminal Emulator.
 
@@ -177,11 +178,22 @@ mkdir tpope/
 cd tpope/
 git clone https://github.com/tpope/vim-pathogen.git
 cd vim-pathogen/
-# TODO: Finish this part.
+# TODO: Finish this part.  Explain SPF13
 ```
 
-# MATE and Fluxbox
-There are two desktops worth installing.  The first one is MATE.  However, more hefty versions may include the Compiz compositor, which has a history of turning my Desktop running Ubuntu into a slow machine despite all the things I've done to optimize it.  Using Compton or Pasadena would be better.
+TODO: We'll need a `~/.vimrc.local` (or a `~/.vimrc` file if we choose not to use SPF13) file to set up Vim!  That `.vimrc` file will need to be copied for Root to use.  (It will be ideal for regular user to use SPF13 `~/.vimrc.local` and root user to use `~/.vimrc`)
+
+## MATE and Fluxbox
+There are two desktop environments worth installing.  Each of which has components I think are ideal for a my hacktop.
+
+### MATE (from wheezy-backports)
+The first one is [MATE](http://mate-desktop.org/) (pronounced "mah-teh").  Mate is a fork of GNOME 2.  One of the features of MATE that has piqued my interest is the file manager Caja (pronounced "Kah-ha" which is spanish for "Box") which is a fork of GNOME's Nautillus.  There are other features that make MATE such a great desktop for laptops and desktops including some of the widgets GNOME discarded.
+
+The MATE folks has blessed Debian Wheezy with a backport of the MATE Desktop Environment.  Even if things don't turn out as well as I hope, having Caja instead of PC
+
+However, more hefty versions may include the Compiz compositor, which has a history of turning my Desktop running Ubuntu into a slow machine despite all the things I've done to optimize it.  Using Compton or Pasadena would be better.
+
+I'd really like to use a new hard drive this year and use this tutorial as a guide to start anew with Ubuntu but without Unity and Compiz gumming up everything.  Maybe go straight Debian, but then I probably won't get to enjoy Steam or Netflix.  (I wish those guys at Riot Games would port _League of Legends_ to Linux.)  But enough rambling.  Let's get down to the brass tax.
 
 Open `sources.list` as root.
 ```
@@ -198,10 +210,35 @@ Update your packages.
 sudo apt-get update
 ```
 
-Get the minimial version of MATE. __DO NOT__ install the regular or extras version! We do not want to install Compiz or Marco.
+Get the minimial version of MATE. __DO NOT__ install the regular or extras version! We do not want to install Compiz or Marco or any of the CPU hogging stuff!
 ```
 sudo apt-get install mate-desktop-environment-core
 ```
 
+### Fluxbox (from source)
+MATE's Marco window manager is just as soul sucking as GNOME's Metacity which Marco is a fork of. Marco (like Metacity) relies on the Compiz compositor to operate.  And big compositors like Compiz spend more time taking up computing resources than actually being used.
+
+This is why we want to install [Fluxbox](Fluxbox).  Fluxbox is a stacking window manager much like Openbox which is installed on Odroid's Debian Wheezy but is about as dull as dating a rock.  Fluxbox is Openbox's older sister.  The difference between them is that with Fluxbox, you are not tied down to the monotone, GNOMEish theme that Openbox uses, nor Openbox's lack of configurability.
+
+Fluxbox almost seemed like it had died off until at the beginning of 2015, a new version was announced.  I'd like to introduce a new generation of computer geeks who like to make their desktop look awesome (like KDE kinda promises) but without killing your CPU!
+
+Fluxbox still is one of my favorite desktops especially if you are looking for an alternative to the big three (GNOME, Unity, and KDE).  Google "Fluxbox Screenshots", and you'll know what I mean.
+
+TODO: Create a desktop theme that looks rad. ;-)
+
+### Don't forget to let LightDM know about Fluxbox.
+Before we close out this section, there is one more thing we'll need to do to get Fluxbox up and running. We need to add a `Fluxbox.desktop` file to `/usr/share/xsessions/`.  This is where LightDM gets it's list of desktop managers.
+
+I was going to say that we would need to do this for MATE, but there is a `/usr/share/xsessions/mate.desktop` installed thankes to the backport setup we used.
+
+We will also want to set Fluxbox as the default. 
+
+TODO: Do I need to look out for this bug? http://askubuntu.com/questions/486949/fluxbox-lightdm-nautilus
+
+## IRSSI or Weechat?
+
+
 ## External Links
 * http://wiki.mate-desktop.org/download
+* http://fluxbox.org/
+* https://wiki.archlinux.org/index.php/LightDM
