@@ -91,7 +91,7 @@ and uncomment it
 ```
 force_color_prompt=yes
 ```
-Save the changes (`CTRL+O`) then exit (`CTRL+X`), then close the console then reopen it.
+Save the changes (`CTRL+O` and press enter) then exit (`CTRL+X`), then close the console then reopen it.
 
 ## Install Perl 5
 Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
@@ -106,8 +106,7 @@ make && make test && sudo make install
 ```
 
 ## Install URXVT
-
-URXVT requires perl 5. If you haven't done that yet go back to the previous section.
+[RXVT-Unicode](http://software.schmorp.de/pkg/rxvt-unicode), or URXVT, requires perl 5. If you haven't done that yet go back to the previous section.
 ```
 # rxvt-unicode (urxvt)
 # TODO: perl needs to be upgraded before rxvt-unicode is installed. (why don't we have perl 5.20?)
@@ -115,8 +114,12 @@ curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.21.tar.bz2 | tar xjv
 rxvt-unicode-9.21
 ./configure && make && sudo make install && sudo ldconfig
 cd ..
-
 ```
+
+TODO: Before we run this we need to get [~/.XResources](XResources) set up!
+
+This program will be run as `urxvt`.  When we get Fluxbox installed, use it as your default Terminal Emulator.
+
 
 ## Use your own Tmux not Debian's.
 Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security check in the mail.  We need to uninstall and use a newer version.
@@ -142,7 +145,9 @@ tmux-1.9a
 ./configure && make && sudo make install && sudo ldconfig
 cd ..
 ```
+Tmux is used as a terminal multiplexer that we will use except for Ruby, Java, and OCaml installation.
 
+## Install Mercurial
 We'll next want to install [Vim](http://www.vim.org/).  We want to use [Mercurial](http://mercurial.selenic.com/) to install Vim rather than use the distro's old version of Vim.  As an added bonus to set up all sorts of features that Vim uses, we'll add Pathogen 
 ```
 cd ~/Software/
@@ -151,7 +156,10 @@ cd ~/Software/
 # cd mercurial-3.3-rc/
 # You know what, let the distro handle this one.
 sudo apt-get install mercurual mercurial-common
+```
 
+## Vim, Pathogen, and SPF13
+```
 cd ~/Software/
 # Vim (via Mercurial)
 hg clone https://vim.googlecode.com/hg/ vim
@@ -169,4 +177,31 @@ mkdir tpope/
 cd tpope/
 git clone https://github.com/tpope/vim-pathogen.git
 cd vim-pathogen/
+# TODO: Finish this part.
 ```
+
+# MATE and Fluxbox
+There are two desktops worth installing.  The first one is MATE.  However, more hefty versions may include the Compiz compositor, which has a history of turning my Desktop running Ubuntu into a slow machine despite all the things I've done to optimize it.  Using Compton or Pasadena would be better.
+
+Open `sources.list` as root.
+```
+sudo nano /etc/apt/sources.list
+```
+
+Add this line.  Save (`CTRL+O` and press enter) and exit (`CTRL+X`).
+```
+deb http://ftp.debian.org/debian wheezy-backports main contrib non-free
+```
+
+Update your packages.
+```
+sudo apt-get update
+```
+
+Get the minimial version of MATE. __DO NOT__ install the regular or extras version! We do not want to install Compiz or Marco.
+```
+sudo apt-get install mate-desktop-environment-core
+```
+
+## External Links
+* http://wiki.mate-desktop.org/download
