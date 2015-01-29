@@ -1,3 +1,5 @@
+TODO: This article is getting long and probably needs to bee broken up into a sequential series of checklists
+
 As much as Rigel, and especially Kodos, is supposed to be a different distro from ODroid's Debian Wheezy distro, sometimes you still need to know what to do when you are starting over again.
 
 The Odroid U3 is a SBC with 16x more CPU power than the Raspberry Pi B+.  With a 1.7GHz Samsung Exynos 4412 Quad Core processor and 2 GB DRAM, it is totally worth paying the $35 if you get if shipped from Korea. (The shipping might be cheaper now that there are distributors in the EU, US, and UK now.)  The praises of this credit-card-size device are worth repeating.
@@ -94,6 +96,8 @@ force_color_prompt=yes
 ```
 Save the changes (`CTRL+O` and press enter) then exit (`CTRL+X`), then close the console then reopen it.
 
+If it worked, `tput colors` should return `256` instead of `8` and 'echo $TERM` should show `xterm-256color`.
+
 ## Install Perl 5
 Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
 
@@ -117,8 +121,25 @@ rxvt-unicode-9.21
 cd ..
 ```
 
-TODO: Before we run this we need to get [~/.XResources](XResources) set up!
-TODO: Also, there was something about urxvt-perls I saw eariler, find out what that is. It sounds like it could add functionality to urxvt.
+This program will be run as `urxvt`.  When we get Fluxbox installed, use it as your default Terminal Emulator.  But right now you are not done yet.  We want to add features to URXVT and establish some settings.
+
+TODO: Also, there was something about urxvt-perls I saw eariler, find out what that is. It sounds like it could add functionality to urxvt. (https://github.com/muennich/urxvt-perls).  Also take a look at this article. http://trembits.blogspot.com/2009/09/clipboard-from-command-line-xclip.html
+
+### Don't forget to set up ~/.Xresources!
+Before we run this we need to get [~/.Xresources](XResources) set up for [URXVT](URXVT)!
+
+Fortunately, I have a `~/.Xresources` file set up as part of my  [Lunarize](https://github.com/jrcharney/lunarize) project.  Clone it to your `~/Software` directory.  Lunarize also fixes a few issues reguarding keybindings.
+
+```
+cd ~/Software
+mkdir jrcharney
+cd jrcharney
+git clone https://github.com/jrcharney/lunarize.git
+cd lunarize
+xrdb -query -all > ~/.Xresources.backup   # I'll just back up what you have.
+mv Xresources ~/.Xresources               # Replace it with my own
+xrdb ~/.Xresources                        # And use my settings.
+
 
 This program will be run as `urxvt`.  When we get Fluxbox installed, use it as your default Terminal Emulator.
 
@@ -148,6 +169,12 @@ tmux-1.9a
 cd ..
 ```
 Tmux is used as a terminal multiplexer that we will use except for Ruby, Java, and OCaml installation.
+
+### Setting up ~/.tmux.conf
+
+TODO: Do we need to do anything special for Tmux if we use URXVT?  http://unix.stackexchange.com/questions/77355/tmux-xclip-copy-no-longer-working
+
+TODO: What about powerline features? https://github.com/erikw/tmux-powerline
 
 ## Install Mercurial
 We'll next want to install [Vim](http://www.vim.org/).  We want to use [Mercurial](http://mercurial.selenic.com/) to install Vim rather than use the distro's old version of Vim.  As an added bonus to set up all sorts of features that Vim uses, we'll add Pathogen 
@@ -265,7 +292,7 @@ cd vim-pathogen/
 
 TODO: We'll need a `~/.vimrc.local` (or a `~/.vimrc` file if we choose not to use SPF13) file to set up Vim!  That `.vimrc` file will need to be copied for Root to use.  (It will be ideal for regular user to use SPF13 `~/.vimrc.local` and root user to use `~/.vimrc`)
 
- 
+We'll also need to get the powerline fonts and set up fonts on URXVT https://github.com/powerline/fonts 
 
 ## Weechat
 Initially I was a fan of [IRSSI](IRSSI).  But there is so much about [WeeChat](WeeChat) that make it so much better than IRSSI. 256 color support. Script that can not only be written in Perl, but Lua, Python, Ruby, etc.
