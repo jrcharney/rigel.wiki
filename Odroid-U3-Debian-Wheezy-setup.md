@@ -139,7 +139,9 @@ cd lunarize
 xrdb -query -all > ~/.Xresources.backup   # I'll just back up what you have.
 mv Xresources ~/.Xresources               # Replace it with my own
 xrdb ~/.Xresources                        # And use my settings.
-
+cd ..
+```
+If there is something specific you would like to use, feel free to include it in the `~/.Xresources` file.
 
 This program will be run as `urxvt`.  When we get Fluxbox installed, use it as your default Terminal Emulator.
 
@@ -150,6 +152,7 @@ Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security c
 Use The version of [Tmux from Sourceforge](http://tmux.sourceforge.net/) rather than the one that comes with Odroid.
 1. `sudo apt-get remove tmux`
 2. We need to install Libevent and Ncurses.  Do not uninstall the existing ncurses stuff as that us being used for something vital for the system that needs them.  Ours will be used for something much nicer.
+
 ```
 cd ~/Software/
 # libevent is required for tmux
@@ -173,6 +176,8 @@ Tmux is used as a terminal multiplexer that we will use except for Ruby, Java, a
 ### Setting up ~/.tmux.conf
 
 TODO: Do we need to do anything special for Tmux if we use URXVT?  http://unix.stackexchange.com/questions/77355/tmux-xclip-copy-no-longer-working
+
+TODO: Include an `~/.tmux.conf` with Lunarized
 
 TODO: What about powerline features? https://github.com/erikw/tmux-powerline
 
@@ -266,7 +271,10 @@ Save and exit.
 Hopefully Fluxbox will appear as one of the options in the LightDM desktop sessions menu.
 
 TODO: Do I need to look out for this bug? http://askubuntu.com/questions/486949/fluxbox-lightdm-nautilus
+
 TODO: Is there any way we can customize LightDM?  (See the files in /etc/lightdm) Also look at http://askubuntu.com/questions/75755/how-to-change-the-lightdm-theme-greeter (we don't need to change that, but it is worth read).  But do look at https://wiki.archlinux.org/index.php/LightDM for changing the background.  (Hence, it might be ideal to have a Wallpaper folder!)
+
+TODO: What about Xscreensaver? https://wiki.archlinux.org/index.php/XScreenSaver#Disabling_XScreenSaver_for_Media_Applications
 
 ## Vim, Pathogen, and SPF13
 ```
@@ -279,9 +287,16 @@ hg pull
 hg update
 # Build and install Vim as usual. If you are happy with the defaults
 cd src/
-make distclean  # if you build Vim before
+# make distclean  # if you build Vim before
 make && sudo make install
+```
 
+We'll need to create/edit a `~/.vimrc` file so that when we use Vim as our editor instead of `nano` we can use it without trouble.  We do this anyway because we will want to copy `~/.vimrc` to `/root/.vimrc` so when we use Vim as root, root will have a settings file rather than using Vim's messy settings.
+
+TODO: Write `~/.vimrc`
+
+Pathogen is kinda difficult to explain, so we've install this separately from vim.
+```
 cd ~/Software/
 mkdir tpope/
 cd tpope/
