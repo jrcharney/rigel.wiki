@@ -36,21 +36,23 @@ brw-rw---- 1 root disk 8, 49 Jan 21 21:25 /dev/sdd1
 brw-rw---- 1 root disk 8, 64 Jan 19 22:25 /dev/sde
 ```
 
-Notice that `/dev/sdd1` now appears. We can mount it.  If that doesn't happen, that's OK, we can at least try to mount `/dev/sdd`,
+Notice that `/dev/sdd1` now appears. We can mount it.  If that doesn't happen, that's OK, we can at least try to mount `/dev/sdd`.
 
-`sudo mkdir /media/jrcharney/sdcard`
-`sudo mount /dev/sdd1 /media/jrcharney/sdcard`
-
+```
+sudo mkdir /media/jrcharney/sdcard
+sudo mount /dev/sdd1 /media/jrcharney/sdcard
+```
  
-
 ## Unmounting
-`sudo umount /media/jrcharney/sdcard`
-`sudo rmdir /media/jrcharney/sdcard 
-
-To unmount all partitions of that 
+```
+sudo umount /media/jrcharney/sdcard
+sudo rmdir /media/jrcharney/sdcard 
+```
+To unmount all partitions of that device use
 ```
 sudo umount /dev/sdd*
 ```
+
 This will unmount all partitions on `/dev/sdd` and/or the device itself. Take note that umount is spelled with only one "n" in it. Generally there should be no error messages when this happens.  If there are, the most common ones would be related to the device being busy because something is still using it.  If that is the case, you should close whatever is still using it then unmount.
 
 From there you can just unplug the device.
