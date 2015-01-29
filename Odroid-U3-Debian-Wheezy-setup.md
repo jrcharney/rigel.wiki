@@ -56,6 +56,7 @@ Create the following folders in your home directory and use them for the followi
 * Software - Software you have installed, namely anything that will find itself installed in `/usr/local` or `/opt` later.  If you download stuff from Github or Bitbucket, create a folder first containing the software you plan on downloading that uses the user name of the person who made that software.  This will entsure that if two software developers each creates a 'fonts' project, one will not overwrite the other.
 * Torrents - Stuff you picked up from a Bit Torrent website...you pirate you. ;-)
 * Videos - Video projects of your own
+* Wallpapers - Backgrounds Consider it a recommended alternative to Photos/Wallpapers
 
 There are other folders that will be created that we'll talk about later.
 
@@ -159,30 +160,6 @@ cd ~/Software/
 sudo apt-get install mercurual mercurial-common
 ```
 
-## Vim, Pathogen, and SPF13
-```
-cd ~/Software/
-# Vim (via Mercurial)
-hg clone https://vim.googlecode.com/hg/ vim
-# Update to the latest version of vim
-cd vim/
-hg pull
-hg update
-# Build and install Vim as usual. If you are happy with the defaults
-cd src/
-make distclean  # if you build Vim before
-make && sudo make install
-
-cd ~/Software/
-mkdir tpope/
-cd tpope/
-git clone https://github.com/tpope/vim-pathogen.git
-cd vim-pathogen/
-# TODO: Finish this part.  Explain SPF13
-```
-
-TODO: We'll need a `~/.vimrc.local` (or a `~/.vimrc` file if we choose not to use SPF13) file to set up Vim!  That `.vimrc` file will need to be copied for Root to use.  (It will be ideal for regular user to use SPF13 `~/.vimrc.local` and root user to use `~/.vimrc`)
-
 ## MATE and Fluxbox
 There are two desktop environments worth installing.  Each of which has components I think are ideal for a my hacktop.
 
@@ -224,6 +201,16 @@ Fluxbox almost seemed like it had died off until at the beginning of 2015, a new
 
 Fluxbox still is one of my favorite desktops especially if you are looking for an alternative to the big three (GNOME, Unity, and KDE).  Google "Fluxbox Screenshots", and you'll know what I mean.
 
+I want to install this from source.
+
+```
+cd ~/Software
+curl -SL http://sourceforge.net/projects/fluxbox/files/fluxbox/1.3.6/fluxbox-1.3.6.tar.xz | tar xJv
+cd fluxbox-1.3.6/
+./configure && make && sudo make install && sudo ldconfig
+cd ..
+```
+
 TODO: Create a desktop theme that looks rad. ;-)
 
 ### Don't forget to let LightDM know about Fluxbox.
@@ -231,14 +218,68 @@ Before we close out this section, there is one more thing we'll need to do to ge
 
 I was going to say that we would need to do this for MATE, but there is a `/usr/share/xsessions/mate.desktop` installed thankes to the backport setup we used.
 
-We will also want to set Fluxbox as the default. 
+We will also want to set Fluxbox as the default desktop.
+
+Open `nano` as root and create the `fluxbox.desktop` file.
+```
+sudo nano /usr/share/xsessions/fluxbox.desktop
+```
+
+Write this to the file.
+```
+[Desktop Entry]
+Encoding=UTF-8
+Name=Fluxbox
+Comment=This session logs you into Fluxbox
+Exec=startfluxbox
+Type=Application
+```
+Save and exit.
+
+Hopefully Fluxbox will appear as one of the options in the LightDM desktop sessions menu.
 
 TODO: Do I need to look out for this bug? http://askubuntu.com/questions/486949/fluxbox-lightdm-nautilus
+TODO: Is there any way we can customize LightDM?  (See the files in /etc/lightdm) Also look at http://askubuntu.com/questions/75755/how-to-change-the-lightdm-theme-greeter (we don't need to change that, but it is worth read).  But do look at https://wiki.archlinux.org/index.php/LightDM for changing the background.  (Hence, it might be ideal to have a Wallpaper folder!)
 
-## IRSSI or Weechat?
+## Vim, Pathogen, and SPF13
+```
+cd ~/Software/
+# Vim (via Mercurial)
+hg clone https://vim.googlecode.com/hg/ vim
+# Update to the latest version of vim
+cd vim/
+hg pull
+hg update
+# Build and install Vim as usual. If you are happy with the defaults
+cd src/
+make distclean  # if you build Vim before
+make && sudo make install
 
+cd ~/Software/
+mkdir tpope/
+cd tpope/
+git clone https://github.com/tpope/vim-pathogen.git
+cd vim-pathogen/
+# TODO: Finish this part.  Explain SPF13
+```
+
+TODO: We'll need a `~/.vimrc.local` (or a `~/.vimrc` file if we choose not to use SPF13) file to set up Vim!  That `.vimrc` file will need to be copied for Root to use.  (It will be ideal for regular user to use SPF13 `~/.vimrc.local` and root user to use `~/.vimrc`)
+
+ 
+
+## Weechat
+Initially I was a fan of [IRSSI](IRSSI).  But there is so much about [WeeChat](WeeChat) that make it so much better than IRSSI. 256 color support. Script that can not only be written in Perl, but Lua, Python, Ruby, etc.
+ 
+
+## Oustanding issues
+TODO:
+* What do we do about audio? (It's still a mess on ODroid U3+!)
 
 ## External Links
 * http://wiki.mate-desktop.org/download
 * http://fluxbox.org/
 * https://wiki.archlinux.org/index.php/LightDM
+* http://fluxbox.org/
+* http://www.linuxfromscratch.org/blfs/view/svn/x/fluxbox.html
+* https://weechat.org/
+* https://weechat.org/scripts/
