@@ -1,3 +1,5 @@
+TODO: Should I phase out this page?
+
 By default, just about every terminal that runs [bash](bash) displays 16 colors, which is really 8 colors (black, red, green, yellow, blue, magenta, cyan, and white) with two shades (dark and light).  But terminals have the ability to display more than those 16 colors.  In some configurations, you can display 256 colors! (I know. "Ooh! Aah!" especially in 2015 where we have High Definition screens that display millions (maybe billions) of colors and all that "Retinal Display" stuff.)  But for a programmer, 256 colors is a big step in making better use of the terminal.
 
 ## Why 256 colors?
