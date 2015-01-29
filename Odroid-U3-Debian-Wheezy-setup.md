@@ -43,6 +43,7 @@ Is SSH installed?
 TODO: How do you change usernames in Linux?
 Disable Screen Savers
 
+## Create these folders
 Create the following folders in your home directory and use them for the following purporses
 * Audio - Sound projects of your own, or recordings.
 * Books - Store PDF or DJVU files that contain digital versions of books.
@@ -58,19 +59,48 @@ Create the following folders in your home directory and use them for the followi
 
 There are other folders that will be created that we'll talk about later.
 
-## Use your own Tmux not Odroids.
-Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security check in the mail.  We need to uninstall and use a newer version.
-
+## Using dpkg and apt-get
 You can check to see what is currently installed by typing
 ```
 dpkg --list | grep -i '<query>'
 ```
 where `<query>` is the string you are looking for. `ii` means that that software is installed.
 
+Update the repo list and upgrade any install software.
+```
+sudo apt-get update && sudo apt-get upgrade 
+```
+The first time that you do this EVER, you will want to just run `sudo apt-get upgrade`, because the repo lists won't update properly.
+
+## Modifiy your ~/.bashrc
+Use `nano` for the moment.  Eventually we'll get `vim` installed.
+```
+nano ~/.bashrc
+```
+
+Enable 256 colors by adding this line to the begining of `~/.bashrc` below the header.
+```
+export TERM="xterm-256color"
+````
+
+You'll also want to enable color for the prompt line.  I recommend it if scroll back after a lot of lines. Find this line
+```
+#force_color_prompt=yes
+```
+and uncomment it
+```
+force_color_prompt=yes
+```
+Save the changes (`CTRL+O`) then exit (`CTRL+X`), then close the console then reopen it.
+
+## Use your own Tmux not Debian's.
+Odroid will use Debian's Tmux (1.6), which is so old it gets a Social Security check in the mail.  We need to uninstall and use a newer version.
+
 Use The version of [Tmux from Sourceforge](http://tmux.sourceforge.net/) rather than the one that comes with Odroid.
 1. `sudo apt-get remove tmux`
 2. We need to install Libevent and Ncurses.  Do not uninstall the existing ncurses stuff as that us being used for something vital for the system that needs them.  Ours will be used for something much nicer.
 ```
+cd ~/Software/
 # libevent is required for tmux
 curl -SL https://sourceforge.net/projects/levent/files/libevent/libevent-2.0/libevent-2.0.22-stable.tar.gz | tar xzv
 cd libevent-2.0.22-stable/
@@ -86,11 +116,50 @@ curl -SL http://sourceforge.net/projects/tmux/files/tmux/tmux-1.9/tmux-1.9a.tar.
 tmux-1.9a
 ./configure && make && sudo make install && sudo ldconfig
 cd ..
-# Mercurial (For vim and Bitbucket)
-curl -SL http://mercurial.selenic.com/release/mercurial-3.3-rc.tar.gz | tar xzv
-cd mercurial-3.3-rc/
+```
 
+We'll next want to install [Vim](http://www.vim.org/).  We want to use [Mercurial](http://mercurial.selenic.com/) to install Vim rather than use the distro's old version of Vim.  As an added bonus to set up all sorts of features that Vim uses, we'll add Pathogen 
+```
+cd ~/Software/
+# Mercurial (For vim and Bitbucket projects)
+# curl -SL http://mercurial.selenic.com/release/mercurial-3.3-rc.tar.gz | tar xzv
+# cd mercurial-3.3-rc/
+# You know what, let the distro handle this one.
+sudo apt-get install mercurual mercurial-common
 
+cd ~/Software/
+# Vim (via Mercurial)
+hg clone https://vim.googlecode.com/hg/ vim
+# Update to the latest version of vim
+cd vim/
+hg pull
+hg update
+# Build and install Vim as usual. If you are happy with the defaults
+cd src/
+make distclean  # if you build Vim before
+make && sudo make install
+
+cd ~/Software/
+mkdir tpope/
+cd tpope/
+git clone https://github.com/tpope/vim-pathogen.git
+cd vim-pathogen/
+```
+
+## Install URXVT
+
+For some reason, URXVT requires perl 5.  Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
+
+I know what you are thinking "There's already perl installed.  It's installed by default."  True, but check the version, and find out where is `perl` or even `perl5`
+
+```
+curl -SL http://www.cpan.org/src/5.0/perl-5.20.1.tar.gz | tar xzv
+cd perl-5.20.1
+./Configure -des -Dprefix=/usr/local
+make && make test && sudo make install
+```
+
+```
 # rxvt-unicode (urxvt)
 # TODO: perl needs to be upgraded before rxvt-unicode is installed. (why don't we have perl 5.20?)
 curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.21.tar.bz2 | tar xjv
