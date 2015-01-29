@@ -2,6 +2,9 @@ __Lunarize__ is basically a project to undo Solarized in and URXVT or Xterm term
 
 Transparency will be made possible once the [Pasadena](Pasadena) project is complete.
 
+TODO: Add urxvt-perls
+TODO: Also add a `~/.vim.local` for SPF13 users
+
 ## See also
 * [Why Solarized is bad](Why Solarized is bad)
 * [Pasadena](Pasadena)
