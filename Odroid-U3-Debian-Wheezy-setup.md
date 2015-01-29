@@ -75,6 +75,19 @@ sudo apt-get update && sudo apt-get upgrade
 ```
 The first time that you do this EVER, you will want to just run `sudo apt-get upgrade`, because the repo lists won't update properly.
 
+## Set up git (if you have a github)
+TODO: Move this section later
+
+```
+git config --global user.name "Your Name"
+git config --global user.email "you@mail.com'
+git config --global credential.helper memory cache    # remember your password for 15 minutes
+git config --global color.ui true                     # use colors
+git config --global core.autocrlf false
+```
+
+This should set up `~/.gitconfig` which you'll need if you have a Github account.
+
 ## Modifiy your ~/.bashrc
 Use `nano` for the moment.  Eventually we'll get `vim` installed.
 ```
@@ -179,7 +192,35 @@ TODO: Do we need to do anything special for Tmux if we use URXVT?  http://unix.s
 
 TODO: Include an `~/.tmux.conf` with Lunarized
 
-TODO: What about powerline features? https://github.com/erikw/tmux-powerline
+When we create our `~/.tmux.conf` file, let's start out with setting up a few simple settings.  We'll have a more complex configuration file to share here later or on the [Tmux](Tmux) page.
+
+Use `nano` to create `~/.tmux.conf`.
+```
+nano ~/.tmux.conf
+```
+
+```
+# File: ~/.tmux.conf
+# Info: Configure tmux
+# NOTE: This file won't work if you installed tmux using a distro's binary package for tmux.
+#       This is why we install tmux from source.
+
+# Use vi(m) keys instead of emacs keys
+# See https://awhan.wordpress.com/2010/06/20/copy-paste-in-tmux/ for advice
+set-window-option -g mode-keys vi
+
+# Use a 256 color scheme
+# TODO: Why do we use screen-256color for tmux and xterm-256color for urxvt?
+set -g default-terminal "screen-256color"
+```
+Save (`CTRL+O`, press enter) and Exit (`CTRL+X`) These changes will be applied the next time Tmux starts up.
+
+I'll have a copy of that file in my Lunarize git repo. Just move it to the home directory and rename it.
+```
+mv tmux.conf ~/.tmux.conf
+```
+
+TODO: What about powerline features?  We'll get to them soon! https://github.com/erikw/tmux-powerline
 
 ## Install Mercurial
 We'll next want to install [Vim](http://www.vim.org/).  We want to use [Mercurial](http://mercurial.selenic.com/) to install Vim rather than use the distro's old version of Vim.  As an added bonus to set up all sorts of features that Vim uses, we'll add Pathogen 
@@ -294,6 +335,31 @@ make && sudo make install
 We'll need to create/edit a `~/.vimrc` file so that when we use Vim as our editor instead of `nano` we can use it without trouble.  We do this anyway because we will want to copy `~/.vimrc` to `/root/.vimrc` so when we use Vim as root, root will have a settings file rather than using Vim's messy settings.
 
 TODO: Write `~/.vimrc`
+
+To be save, let's start with a simple file.
+```
+nano ~/.vimrc
+```
+
+Here's our simple file.
+```
+" File: ~/.vimrc
+" Info: Vim startup settings. (Use this for root.  If you have SPF13 or Janus installed, don't use this
+"       use ~/.vimrc.local instead otherwise, you can use this file.
+set nocp                    " Use Vim defaults
+set shell=/bin/bash         " Set the shell to Bash
+set bg=dark                 " set background to dark
+filetype plugin indent on   " Automatically detect file types
+syntax on                   " Use code syntax
+set showmode                " Show the current mode in the status line
+set nu                      " Enable line numbers
+set ai                      " Enable auto-indent
+set sc                      " Show partial commands
+set noincsearch             " Do not search as you time. (Learn RegEx, it is better.)
+set noexpandtab             " Do not expand tabs into spaces
+```
+
+A copy of this file will be included in my Lunarized github repo.
 
 Pathogen is kinda difficult to explain, so we've install this separately from vim.
 ```
