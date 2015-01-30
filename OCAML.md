@@ -10,11 +10,16 @@ OCAMLBrew will "bootstrap" a new OCAML environment with OPAM from source without
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
 ```
 
+TODO: Try to find a way to make that curl command more verbose.  What's going on?!  (Silent waiting.)
+
+
+
 ## See Also
 * [Haxe](Haxe)
 * [Ruby](Ruby)
 * [Perl](Perl)
 * [Lisp](Lisp)
+* [Node](Node)
 
 ## External Links
 * https://ocaml.org/
