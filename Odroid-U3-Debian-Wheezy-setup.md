@@ -132,10 +132,12 @@ Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to d
 I know what you are thinking "There's already perl installed.  It's installed by default."  True, but check the version, and find out where is `perl` or even `perl5`
 
 ```
+cd ~/Software
 curl -SL http://www.cpan.org/src/5.0/perl-5.20.1.tar.gz | tar xzv
 cd perl-5.20.1
 ./Configure -des -Dprefix=/usr/local
 make && make test && sudo make install
+cd ..
 ```
 
 ## Install URXVT
