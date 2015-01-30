@@ -9,17 +9,17 @@ We want to use that version instead of the "IcedTea" stuff that came with your O
 3. Download "Java SE Development Kit 8 Update 33 for ARM", the file I downloaded was called `jdk-8u33-linux-arm-vfp-hflt.tar.gz` which I downloaded to the directory `~/Software`.
 4. `sudo tar -xzvf jdk-8u33-linux-arm-vfp-hflt.tar.gz`
 5. Set default java and javac to the new installed jdk8.
-    ```
-    sudo update-alternatives --install /usr/bin/javac javac /opt/jdk1.8.0_33/bin/javac 1
-    sudo update-alternatives --install /usr/bin/java java /opt/jdk1.8.0_33/bin/java 1
-    sudo update-alternatives --config javac
-    sudo update-alternatives --config java
-    ```
+```
+sudo update-alternatives --install /usr/bin/javac javac /opt/jdk1.8.0_33/bin/javac 1
+sudo update-alternatives --install /usr/bin/java java /opt/jdk1.8.0_33/bin/java 1
+sudo update-alternatives --config javac
+sudo update-alternatives --config java
+```
 6. Finally, we verify with the commands with -verion option.
-    ```
-    javac -version
-    java -version
-    ```
+```
+javac -version
+java -version
+```
 
 Java should be set up.
 
