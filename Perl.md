@@ -34,3 +34,5 @@ TODO: Show a program example and how to execute it.
 
 ## External Links
 * http://www.perl.org/
+* http://www.cpan.org/
+* http://www.cpan.org/src/README.html
