@@ -111,6 +111,21 @@ Save the changes (`CTRL+O` and press enter) then exit (`CTRL+X`), then close the
 
 If it worked, `tput colors` should return `256` instead of `8` and 'echo $TERM` should show `xterm-256color`.
 
+There's one last thing you will want to do, and it is in regards to using anything that connects online:  Unset the GNOME Keyring control variable.
+
+Leaving it set will give you this annoying warning
+```
+WARNING: gnome-keyring:: couldn't connect to: /home/odroid/.cache/keyring-DAKugz/pkcs11: No such file or directory
+```
+The keyring changes, so it will never find what it is looking for if you shutdown and startup the next day or something.
+
+In `~/bashrc, add these lines.
+```
+# unset gnome keyring to avoid warning errors
+unset GNOME_KEYRING_CONTROL
+```
+A copy of my `~/.bashrc` will be included in my Lunarize github.
+
 ## Install Perl 5
 Odroid's Debian Wheezy does come with `perl`, but not `perl5`.  We're going to do something I've been eager to do: Install Perl from source for Linux!
 
@@ -332,11 +347,22 @@ cd src/
 make && sudo make install
 ```
 
-We'll need to create/edit a `~/.vimrc` file so that when we use Vim as our editor instead of `nano` we can use it without trouble.  We do this anyway because we will want to copy `~/.vimrc` to `/root/.vimrc` so when we use Vim as root, root will have a settings file rather than using Vim's messy settings.
+Those were the instructions on the Vim website, but here's how I actually did it.
+```
+# The first step may take some time so be patient.
+# I added -v on a couple of Mercurial (hg) commands to make their output more verbose.
+hg clone -v https://vim.googlecode.com/ vim
+cd vim/
+hg pull -v
+hg update
+cd src/
+./configure && make && sudo make install && sudu ldconfig
+```
 
-TODO: Write `~/.vimrc`
 
-To be save, let's start with a simple file.
+We'll need to create/edit a `~/.vimrc` file so that when we use Vim as our editor instead of `nano` we can use it without trouble.  We do this anyway because we will want to copy `~/.vimrc` to `/root/.vimrc` so when we use Vim as root, root will have a settings file rather than using Vim's messy settings.  You __will need__ this file, otherwise arrow keys and backspace won't work like they should.
+
+Let's start with a simple file.
 ```
 nano ~/.vimrc
 ```
@@ -357,9 +383,15 @@ set ai                      " Enable auto-indent
 set sc                      " Show partial commands
 set noincsearch             " Do not search as you time. (Learn RegEx, it is better.)
 set noexpandtab             " Do not expand tabs into spaces
+set backspace=indent,eol,start  " Have backspace work like in most other applications
 ```
 
-A copy of this file will be included in my Lunarized github repo.
+A copy of this file will be included in my Lunarized github repo.  If you don't install SPF13 or Janus, you can use this `~/.vimrc` file as your regular account and as root.
+```
+cd ~/Software/jrcharney/lunarize/
+cp vimrc ~/.vimrc
+sudo vimrc /root/.vimrc
+```
 
 Pathogen is kinda difficult to explain, so we've install this separately from vim.
 ```
