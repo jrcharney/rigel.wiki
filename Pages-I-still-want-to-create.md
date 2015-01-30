@@ -11,8 +11,12 @@ Note: This page is kinda Adminstrative, but I'll share it anyway
 * Mutt
 * GIMP
 * Google Docs (Especially how to fix that bug where you export something and the line spacing is all wrong.)
-* Curl
-* Tar
+* [Browse directories with ls](Browse directories with ls)
 * [Download using curl and tar](Download using curl and tar)
 * [Browsing with less](Browsing with less)
+* [Count with wc](Count with wc)
+* [Search files with grep](Search files with grep)
+* [Search and execute with find and xargs](Search and execute with find and xargs)
 * Using diff
+* [Sed](Sed)
+* [Awk](Awk)
