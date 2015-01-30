@@ -49,6 +49,41 @@ rvm use ruby-2.2.0 --default  # set ruby as the irb shell.  As a good measure, l
 
 We can always set JRuby as the IRB shell by using `rvm use jruby` when we need it.
 
+Before we wrap this up, close the terminal then reopen it.  Check our versions of RVM and Ruby.
+```
+rvm --version
+rvm 1.26.9 (latest) by Wayne E. Seguin <wayneeseguin@gmail.com>, Michal Papis <mpapis@gmail.com> [https://rvm.io/]
+ruby --version
+ruby 2.2.0p0 (2014-12-25 revision 49005) [armv7l-linux-eabihf]
+```
+Great!  Now let's see how the path look.
+
+```
+echo $PATH
+/usr/lib/arm-linux-gnueabihf/libfm:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin
+
+I'm not sure what `/usr/lib/arm-linux-gnueabihf/libfm` does, but we'll worry about that later.  Let's open `tmux` and check our `$PATH` again.
+
+```
+tmux
+echo $PATH
+/home/odroid/.rvm/gems/ruby-2.2.0/bin:/home/odroid/.rvm/gems/ruby-2.2.0@global/bin:/home/odroid/.rvm/rubies/ruby-2.2.0/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin:/home/odroid/.rvm/bin:/home/odroid/.rvm/bin
+```
+
+Clearly, we have a problem. The `/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin` is OK, it's all that other stuff that make you wonder, "Why doesn't that show up when I'm not running tmux?" and "Why does `/home/odroid/.rvm/bin` show up twice?"
+
+The second question is easy to answer.  It's because when you open Tmux, you open another shell inside that shell.  In fact if you ran `bash` inside of `bash` inside of `bash`, `/home/odroid/.rvm/bin` would show up three different times.  Understandibly, we don't want that, and we should probably fix it.  This means the instructions on this page need to be modified.  Perhaps that path we added should be exported to `~/.bashrc` instead of `~/.profile`. (It probably should.)
+
+TODO: Fix Ruby's path.
+
+The first question is a little bit more complex.  How did we get '/home/odroid/.rvm/gems/ruby-2.2.0/bin:/home/odroid/.rvm/gems/ruby-2.2.0@global/bin:/home/odroid/.rvm/rubies/ruby-2.2.0/bin` prefixed to the `$PATH`?  It's one that I should look up the answer too. So yeah, we should probably fix this. page.
+
+TODO: FIX Ruby's path on PATH.
+
+Other than than, `ruby`, `irb`, `rvm`, `gem`, and `jruby` should be read to use.
+
+TODO: Show examples of how to use Ruby.
+
 ## Updating Ruby and the Gems
 
 To update Ruby whenever a new version comes out, run `rvm get stable`.
