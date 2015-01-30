@@ -79,7 +79,7 @@ TODO: Fix Ruby's path.
 
 The first question is a little bit more complex.  How did we get '/home/odroid/.rvm/gems/ruby-2.2.0/bin:/home/odroid/.rvm/gems/ruby-2.2.0@global/bin:/home/odroid/.rvm/rubies/ruby-2.2.0/bin` prefixed to the `$PATH`?  It's one that I should look up the answer too. So yeah, we should probably fix this. page.
 
-TODO: FIX Ruby's path on PATH.
+TODO: FIX Ruby's path on PATH.  This might be the solution but I'm have some trouble understanding what they mean. http://unix.stackexchange.com/questions/124528/rvm-tmux-duplicate-entries-in-path
 
 Other than than, `ruby`, `irb`, `rvm`, `gem`, and `jruby` should be read to use.
 
