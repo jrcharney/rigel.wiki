@@ -18,7 +18,7 @@ cd ..
 
 This will run as `perl`. Check the version using `perl -v` to be sure.
 
-# TODO: Show a program example and how to execute it.
+TODO: Show a program example and how to execute it.
 
 ## See Also
 * [GCC](GCC) - `gcc` and `g++`
@@ -31,3 +31,6 @@ This will run as `perl`. Check the version using `perl -v` to be sure.
 * [Sed](Sed)
 * [Awk](Awk)
 * [Bash](Bash)
+
+## External Links
+* http://www.perl.org/
