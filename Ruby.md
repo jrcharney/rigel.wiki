@@ -48,3 +48,4 @@ NOTE: RVM will look for these packages in apt-get: gawk, libreadline6-dev, libss
 * https://rubygems.org/
 * http://jruby.org/
 * https://github.com/carlhuda/janus
+* https://github.com/wayneeseguin/rvm
