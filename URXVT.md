@@ -66,7 +66,7 @@ While that is going on let's get `urxvt-perls`.
 ```
 cd ~/Software
 mkdir muennich && cd muennich
-git clone https://github.com/muennich/urxvt-perls.git
+git clone https://github.com/muennich/urxvt-perls.git   # Copy everything before this comment and use `xsel` with the accents! ;-)
 cd urxvt-perls
 mkdir -p ~/.urxvt/ext/                                  # -p allows us to make .urxvt/ then ext/ inside it
 cp clipboard keyboard-select url-select ~/.urxvt/ext/   # copy those three files to the directory we made.
