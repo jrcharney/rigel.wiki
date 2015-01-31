@@ -82,7 +82,8 @@ nano ~./Xresources
 ```
 Add these lines. (Remember, you have to alternative of using my `~/.Xresources` file.)
 
-TODO: Some of these commands use the Meta key, which is equivalent to the Windows key.  The problem: Motorola lapdocks don't have Meta keys.  They have a FN key, but I don't know how to map that.
+~~TODO: Some of these commands use the Meta key, which is equivalent to the Windows key.  The problem: Motorola lapdocks don't have Meta keys.  They have a FN key, but I don't know how to map that.~~
+No worries. The ALT key is they META key.  Although, AltGr should still be designated for special characters.
 
 ```
 ! For these plugins use https://github.com/muennich/urxvt-perls for guidance, not the Arch Wiki page.
@@ -149,6 +150,40 @@ Close your terminal and reopen it.
 
 You should be ready to rock!
 
+Try it out, open `vim`, press `i` to go into Insert Mode and press ALT+C (or as it calls it M-C)
+You've pasted that buffer.  And if you scroll up you will noticed that the URL is in a different color.
+
+By the way, I hope to make `xsel` the official clipboard program for `tmux`.  Some folks have chosen to use `xclip`  but it's such a pain.  Remember, [K.I.S.S.](Keep It Simple Stupid]!
+
+## Changing the font and getting the Powerline fonts.
+You've made it this far, let's change the font.  Since I have big plans for [Powerline fonts](https://github.com/powerline/fonts) to be incorporated for things like Vim and Tmux, let's install those!
+
+```
+cd ~/Software
+mkdir powerline && cd powerline
+git clone https://github.com/powerline/fonts.git
+cd fonts
+./install.sh
+```
+This will copy the fonts you just downloaded into `~/.fonts`.
+
+Now to set the font.  Open `~/.Xresources`. Time to use those rad new copypasta powers of yours!
+When you change the font, it might be ideal to change the geometry.
+```
+URxvt*geometry:        96x30
+URxvt*font:            xft:Inconsolata for Powerline:size=12
+URxvt*boldFont:        xft:Inconsolata for Powerline:bold:size=12
+URxvt*italicFont:      xft:Inconsolata for Powerline:italic:autohint=true:size=12
+URxvt*boldItalicFont:  xft:Inconsolata for Powerline:bold:italic:autohint=true:size=12
+```
+Save and exit the text editor.
+
+Update `xrdb`.
+```
+xrdb -merge ~/.Xresources
+```
+Close your terminal and reopen it.  It may take a few times to find the right font.
+
 ## urxvt.desktop
 As an added item to Lunarize, I created a `.desktop` file that would go in the '~/Desktop` folder on LXDE, GNOME, KDE, and Ubuntu Unity.  That "UXTerm" is __NOT__ `urxvt`.  So as a courtesy to you the awesome person who read this page, have that, even if you're not into using [Fluxbox](Fluxbox) like I am.
 
@@ -178,3 +213,5 @@ As an added item to Lunarize, I created a `.desktop` file that would go in the '
 * http://linoxide.com/linux-command/linux-cp-command/
 * https://wiki.archlinux.org/index.php/Desktop_entries
 * http://vim.wikia.com/wiki/Accessing_the_system_clipboard
+* https://github.com/powerline/fonts
+* http://powerline.readthedocs.org/en/latest/tips-and-tricks.html
