@@ -15,5 +15,5 @@ There's pretty much nothing else to do with this except install it and let whate
 ## See Also
 * [GnuPG](GnuPG)
 
-External Links
+## External Links
 * ftp://ftp.gnupg.org/gcrypt/libgcrypt/
