@@ -1,6 +1,8 @@
 __Nettle__, or __libnettle__, is a cryptographic library that is designed to fit easily in more or less any context: In crypto toolkits for object-oriented languages (C++, Python, Pike, ...), in applications like LSH or [GnuPG](GnuPG), or even in kernel space.
 
 ## Installation Instructions
+It might be a good idea to install [gmplib](gmplib) first.
+
 ```
 cd ~/Software
 curl -SL https://ftp.gnu.org/gnu/nettle/nettle-3.0.tar.gz | tar xvz
