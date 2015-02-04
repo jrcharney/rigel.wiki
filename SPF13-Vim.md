@@ -67,16 +67,22 @@ set wrap                                " Wrap long lines.  This can stay. Thoug
 set noexpandtab                         " Don't expand tabs to spaces
 ```
 
-## How do I get 256 colors?
-That's more of a [Bash](Bash) question.  It's still relevant to Vim though.
+### How do I get 256 colors?
+Try changing your `$TERM` setting in `~/.bashrc` to something like `screen-256color` or `xterm-256color` or `rxvt-unicode-256color`.  (See `/usr/share/terminfo/` for a list of terminal information profiles.)
 
-## Home and End keys don't work.
+There's some other setting for Vim that you should probably add to `~/vimrc.local`, but I'll get back to that later.
 
-I'll have to get back to you on that.  This might be a Bash issue too if you changed your terminal.  I'm looking into it.
+TODO: Post that setting here!
+
+### Home and End keys don't work.
+
+If you are using [URXVT](URXVT), you may need to remap a couple of keys in the `~/.Xresources` file.
 
 ## See also
 * [Vim](Vim)
 * [Bash](Bash)
+* [URXVT](URXVT)
+* [tmux](tmux)
 * [C](C programming language)
 * [C++](C++)
 * [Java](Java)
@@ -85,6 +91,9 @@ I'll have to get back to you on that.  This might be a Bash issue too if you cha
 * [Python](Python)
 * [Ruby](Ruby)
 * [Airline](Airline)
+* [Powerline](Powerline)
 
 ## External Links
+* [SPF13-Vim homepage](http://vim.spf13.com/)
 * [SPF13-Vim on Github](https://github.com/spf13/spf13-vim)
+* [Vundle on Github](https://github.com/gmarik/Vundle.vim)
