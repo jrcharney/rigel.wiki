@@ -16,6 +16,16 @@ The arguments for the `./compile` step are required to compile it and not get a 
 
 Node is basically [JavaScript](JavaScript) which you can run like any other programming lanugage that uses a [REPL](REPL) shell.  It's actually written in [C++](C++) but is programmed to behave like JavaScript.  Basically, if you have ever used the text console inside of Google Chrome to debug a webpage or to tinker with JavaScript elements, that's pretty much what Node does, only without the browser.
 
+TODO: Show some code examples.
+
+## NPM
+
+TODO: Explain what NPM does.
+
+## Popular NPM packages
+
+TODO: Explain what NPM packages are, which ones are popular and why they are so.
+
 ## See Also
 * [JavaScript](JavaScript)
 * [JSON](JSON)
