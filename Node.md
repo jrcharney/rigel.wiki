@@ -12,6 +12,10 @@ cd node-v0.10.36/
 
 The arguments for the `./compile` step are required to compile it and not get a segmentation fault when you run `node` in the shell on Odroid, although `--prefix` is optional.  I just chose to put it in the `/opt` directory.
 
+## So what is Node?
+
+Node is basically [JavaScript](JavaScript) which you can run like any other programming lanugage that uses a [REPL](REPL) shell.  It's actually written in [C++](C++) but is programmed to behave like JavaScript.  Basically, if you have ever used the text console inside of Google Chrome to debug a webpage or to tinker with JavaScript elements, that's pretty much what Node does, only without the browser.
+
 ## See Also
 * [JavaScript](JavaScript)
 * [JSON](JSON)
@@ -22,6 +26,7 @@ The arguments for the `./compile` step are required to compile it and not get a 
 * [OCAML](OCAML)
 * [Haxe](Haxe)
 * [Less](Less)
+* [REPL](REPL)
 
 ## External Links
 * http://nodejs.org/
