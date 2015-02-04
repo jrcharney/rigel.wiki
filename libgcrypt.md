@@ -21,6 +21,7 @@ There's pretty much nothing else to do with this except install it and let whate
 
 ## See Also
 * [GnuPG](GnuPG)
+* [GnuTLS](GnuTLS)
 
 ## External Links
 * https://www.gnupg.org/
