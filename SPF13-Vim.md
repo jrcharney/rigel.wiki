@@ -3,6 +3,7 @@ __SPF13-Vim__ is a suite of [Vim](Vim) plugins that
 ## Pros
 * Pop up menu auto completion for new words.
 * [Powerline](Powerline)
+* Ideal if you are a [Python](Python) Programmer
 
 ## Cons
 * Pop up menu auto completion activates on existing words, saves your spelling errors. (So haphazardous!)
@@ -10,6 +11,16 @@ __SPF13-Vim__ is a suite of [Vim](Vim) plugins that
 * List mode is enabled by default. (Why?)
 * Fancy quotes enabled when you create a new text file or edit an exiting one. (Please don't!)
 * V-Line selection is a P.I.T.A. (See my [Vim](Vim) page on how to copypasta like a boss rather than a chump.)
+
+But despite all the cons, SPF13 is still worth installing.
+
+## Installation Instructions
+Using SPF13 is not recommened for new vim users, as new vim users should understand how vim works on its own first before delving into the use of power tools like SPF13.  Once you know the basics, and are comfortable doing quite a bit of stuff, then you should decide if SPF13 is right for you.
+
+1. Backup your `~/.vimrc` file.  __It WILL be deleted__ and replaced by SPF13's series of `.vimrc` files. So `cp `~/.vimrc ~/.vimrc.backup`
+2. Backup your `~/.vim/` directory.  SPF13 will mercilessly wipe out anything that may be in it. So `cp -R ~/.vim ~/.vim.backup/`
+3. Download and install SPF13.  The original instructions call for the use of `sh`. I find using `bash` to be more effective and with fewer problems. `curl http://j.mp/spf13-vim3 -L -o - | bash`
+4. Edit `~/.vimrc.local`, this file is basically the new `~/.vimrc`.  Anything you are used to using that may be in your `~/.vimrc.backup` probably should go in `~/.vimrc.local` or in rare instances `~/.vimrc.before`.  Some of the things you may want to change are listed below especially if `~/.vimrc.local` has them set differently from what you were used to having.  Save those changes. Close `vim` and reopen it to see the new settings applied. 
 
 ## Things you can fix and how to fix them
 Coming soon.  Might just rename this "SPF Serenity".
