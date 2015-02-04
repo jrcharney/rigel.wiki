@@ -1,4 +1,4 @@
-__SPF13-Vim__ is a suite of [Vim](Vim) plugins that
+__SPF13-Vim__ is a suite of [Vim](Vim) plugins that lets `vim` behave more like an [IDE](Interactive Development Environment).  There is another suite similiar to this call [Janus](Janus) which is used more for [Ruby](Ruby) development.
 
 ## Pros
 * Pop up menu auto completion for new words.
