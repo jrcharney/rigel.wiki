@@ -7,10 +7,10 @@ Node requires [GCC](GCC), [Make](Make), and [Python](Python).  If you are using 
 cd ~/Software
 curl -SL http://nodejs.org/dist/v0.10.36/node-v0.10.36.tar.gz | tar xzv
 cd node-v0.10.36/
-./configure --without-snapshot --dest-cpu=arm --with-arm-float-abi=hard --prefix=/opt && make && sudo make install && sudo  ldconfig
+./configure --without-snapshot && make && sudo make install && sudo  ldconfig
 ```
 
-The arguments for the `./compile` step are required to compile it and not get a segmentation fault when you run `node` in the shell on Odroid, although `--prefix` is optional.  I just chose to put it in the `/opt` directory.
+The `--without-snapshot` option is required so that `node` does not Segmentation Fault when it runs.
 
 ## So what is Node?
 
