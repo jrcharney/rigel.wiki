@@ -14,6 +14,10 @@ The `--without-snapshot` option is required so that `node` does not Segmentation
 
 I would also not recomment putting it anywhere else but in the `/usr` or `/usr/local` directories.  I tried putting it in `/opt` but the system couldn't find `node`.  It would probably require some modification of the `$PATH` option.
 
+TODO: show code examples here
+
+One more thing.  To leave the `node` shell, press `CTRL+D`
+
 ## So what is Node?
 
 Node is basically [JavaScript](JavaScript) which you can run like any other programming lanugage that uses a [REPL](REPL) shell.  It's actually written in [C++](C++) but is programmed to behave like JavaScript.  Basically, if you have ever used the text console inside of Google Chrome to debug a webpage or to tinker with JavaScript elements, that's pretty much what Node does, only without the browser.
