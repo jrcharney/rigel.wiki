@@ -3,12 +3,12 @@ __GMP__, a.k.a. __gmplib__ or __GNU Multiple Precision Arithmetic Library__, is 
 The main target applications for GMP are cryptography applications and research, Internet security applications, algebra systems, computational algebra research, etc. 
 
 ## Installation instructions
----
+```
 cd ~/Software
 curl -SL https://gmplib.org/download/gmp/gmp-6.0.0a.tar.xz | tar xJv
 cd gmp-6.0.0a
 ./configure && make && sudo make install && sudo ldconfig
----
+```
 
 ## See Also
 * [GnuTLS](GnuTLS)
