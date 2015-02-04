@@ -37,6 +37,15 @@ I've provided a who lot of explaination inside my Xresources file in the Lunariz
 
 TODO: Answer more questions later.
 
+### URXVT shows 88 colors not 256 colors. WTH?!
+
+I'm currently working on that issue.  Regardless, you should check the following items:
+* Check that `~/.XResources` or `~/.Xdefaults` has `URxvt*terminalName=rxvt-unicode-256color`
+* Check that `~/.bashrc` has `export TERM="rxvt-unicode-256color"`
+* Check that `~/.tmux.conf` has `set -g default-terminal "rxvt-unicode-256color"`
+
+It's a problem I'm currently working on.  But I'm leaning toward it may be something to do with how URXVT is compiled. 
+
 ## Xsel and Xperls
 
 There are two things you will likely want to download to extend the functionality of URXVT:
@@ -171,10 +180,10 @@ Now to set the font.  Open `~/.Xresources`. Time to use those rad new copypasta 
 When you change the font, it might be ideal to change the geometry.
 ```
 URxvt*geometry:        96x30
-URxvt*font:            xft:Inconsolata for Powerline:size=12
-URxvt*boldFont:        xft:Inconsolata for Powerline:bold:size=12
-URxvt*italicFont:      xft:Inconsolata for Powerline:italic:autohint=true:size=12
-URxvt*boldItalicFont:  xft:Inconsolata for Powerline:bold:italic:autohint=true:size=12
+URxvt*font:            xft:Inconsolata for Powerline:size=10
+URxvt*boldFont:        xft:Inconsolata for Powerline:bold:size=10
+URxvt*italicFont:      xft:Inconsolata for Powerline:italic:autohint=true:size=10
+URxvt*boldItalicFont:  xft:Inconsolata for Powerline:bold:italic:autohint=true:size=10
 ```
 Save and exit the text editor.
 
