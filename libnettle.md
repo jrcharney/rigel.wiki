@@ -5,8 +5,8 @@ It might be a good idea to install [gmplib](gmplib) first.  (Correct me if I'm w
 
 ```
 cd ~/Software
-curl -SL https://ftp.gnu.org/gnu/nettle/nettle-3.0.tar.gz | tar xvz
-cd nettle-3.0
+curl -SL https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz | tar xvz
+cd nettle-2.7.1
 ./configure && make && sudo make install && sudo ldconfig
 ```
 
