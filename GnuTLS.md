@@ -1,7 +1,7 @@
 __GnuTLS__, the GNU Transport Layer Security library, is a secure communications library implementing the SSL, TLS and DTLS protocols and technologies around them. It provides a simple C language application programming interface (API) to access the secure communications protocols as well as APIs to parse and write X.509, PKCS #12, OpenPGP and other required structures. It is aimed to be portable and efficient with focus on security and interoperability. 
 
 ## Installation
-GnuTLS requires two libraries: [libnettle](libnettle) (crypto back-end) and [gmplib](gmplib) (arithmetic library).
+GnuTLS requires two libraries: [libnettle](libnettle) (crypto back-end) (__NOT VERSION 3.O!__, 2.7.1 or older at this time.) and [gmplib](gmplib) (arithmetic library).
 
 GnuTLS could also use these optional libraries, which would probably be a good idea to install anyway.
 * [libtasn1](libtasn1) ASN.1 parsing - a copy is included in GnuTLS
