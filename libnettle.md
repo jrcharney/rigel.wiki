@@ -3,6 +3,8 @@ __Nettle__, or __libnettle__, is a cryptographic library that is designed to fit
 ## Installation Instructions
 It might be a good idea to install [gmplib](gmplib) first.  (Correct me if I'm wrong about that.)
 
+We install version 2.7.1 as [GnuTLS](GnuTLS) does not support version 3.0 yet.
+
 ```
 cd ~/Software
 curl -SL https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz | tar xvz
