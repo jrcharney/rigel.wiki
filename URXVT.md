@@ -6,6 +6,17 @@ My [Lunarize](https://github.com/jrcharney/lunarize) project has a good example 
 
 ## How to fix things in URXVT
 
+## Install URXVT *with* 256 colors!
+URXVT does support 256 colors, but by default it will only support 88 colors.  This problem needs to be fixed at compile time. While Marc "Schmorp" Lehmann says that running 256 colors will use more memory, and [a benchmark test from 2007](http://martin.ankerl.com/2007/09/01/comprehensive-linux-terminal-performance-comparison/) has URXVT in the doghouse, those benchmarks were made using Ubuntu (SLOW!) and GNOME on a a machine with a Pentium M 1.5GHz processor.  (Intel's PM's were also kinda crappy.)
+
+Surely, in 2015 (when this page is written), Schmorp has made some improvements, and thanks to a little help from the guys in the `##linux` chat room on FreeNode, the proper way to install URXVT, *with* 256 colors, not 88 is to install it from source, like this.
+
+```
+./configure --enable-xterm-colors=256 && make && sudo make install
+```
+
+The smallest things seem to cause the biggest problems, don't they?
+
 ### The Home and End keys capitalize things instead of jump to the beginning and end of lines.
 
 At first I though it was a [Vim](Vim) problem, but it was actually a URXVT problem.
