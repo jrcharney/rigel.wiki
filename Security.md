@@ -1,5 +1,3 @@
-TODO: This page is still being written. It would have been easy to write but compy is being fussy.
-
 Installing the security packages is a lot more complex than it should be.  It became such a irksome chore to divide them up in to separate pages, that the instructions for installing them had to be put into a single page.
 
 ## This is a job for source installation!
@@ -32,6 +30,7 @@ Now it's time to go through everything.  For some reason, I don't seem to have a
 
 ```
 # Download extract our stuff first
+$ cat security_packages.txt
 ftp://ftp.gnutls.org/gcrypt/libgpg-error/libgpg-error-1.17.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libgcrypt/libgcrypt-1.6.2.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libassuan/libassuan-2.2.0.tar.bz2
@@ -44,6 +43,9 @@ https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2
 https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
 ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
 # All those files should be in the security_packages.txt
+
+# TODO: What if we modified the gmp-6.0.0/config.guess file first?
+# TODO: Can we not do 'make check' for gmp?
 
 libgpg-error-1.17/
 ./configure && make && sudo make install && sudo ldconfig
