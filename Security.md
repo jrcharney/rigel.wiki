@@ -27,8 +27,10 @@ git clone https://github.com/jrcharney/rigel.git
 cd rigel/
 bash dlxt -f security_packages.txt
 ```
+
 Now it's time to go through everything.
 
+```
 # Download extract our stuff first
 ftp://ftp.gnutls.org/gcrypt/libgpg-error/libgpg-error-1.17.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libgcrypt/libgcrypt-1.6.2.tar.bz2
@@ -36,10 +38,11 @@ ftp://ftp.gnutls.org/gcrypt/libassuan/libassuan-2.2.0.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libksba/libksba-1.3.2.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/npth/npth-1.1.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/gnupg/gnupg-2.1.1.tar.bz2
-# ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2
+# ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2   # I had some trouble with this.
 https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2
 https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
 ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
+# All those files should be in the security_packages.txt
 
 libgpg-error-1.17/
 ./configure && make && sudo make install && sudo ldconfig
@@ -54,6 +57,7 @@ cd ../npth-1.1/
 cd ../gnupg-2.1.1/
 ./configure && make && sudo make install && sudo ldconfig
 cd ../gmp-6.0.0/
+# These next four lines are for the Odroid U3 only, because /proc/cpuinfo says all four cpus are the same.
 cp config.guess config.guess.backup                    # In case we screw up.
 sed -i '176s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after the word 'null'
 sed -i '203s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after the word 'null'
