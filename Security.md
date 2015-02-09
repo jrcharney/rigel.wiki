@@ -28,7 +28,7 @@ cd rigel/
 bash dlxt -f security_packages.txt
 ```
 
-Now it's time to go through everything.
+Now it's time to go through everything.  For some reason, I don't seem to have as many problems installing these packages when inside of [tmux](tmux).  I'm looking into why that but for now, I'm content.
 
 ```
 # Download extract our stuff first
@@ -39,7 +39,7 @@ ftp://ftp.gnutls.org/gcrypt/libksba/libksba-1.3.2.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/npth/npth-1.1.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/pinentry/pinentry-0.9.0.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/gnupg/gnupg-2.1.1.tar.bz2
-# ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2   # I had some trouble with this.
+# ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2   # I had some trouble with this. Not installing it.
 https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2
 https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
 ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
@@ -66,8 +66,14 @@ sed -i '176s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after 
 sed -i '203s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after the word 'null'
 rm config.guess.backup                                 # When we succeed
 ./configure
-make # -j5 tp use all four processors, but that's where I'm still stuck because of assembly problems.
+make # -j5 tp use all four processors. When not in tmux, assembly problems occur. Probably terminal settings.
 make check
+sudo make install
+cd ../nettle-2.7.1/      # We can't install nettle 3.0 yet, gnutls won't accept it.
+./configure && make && sudo make install
+cd ../gnutls-3.3.12/
+./configure
+make   # for some reason it still has trouble finding libassuan and nettle, grr!!!
 sudo make install
 ```
 
