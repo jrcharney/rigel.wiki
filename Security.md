@@ -37,6 +37,7 @@ ftp://ftp.gnutls.org/gcrypt/libgcrypt/libgcrypt-1.6.2.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libassuan/libassuan-2.2.0.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/libksba/libksba-1.3.2.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/npth/npth-1.1.tar.bz2
+ftp://ftp.gnutls.org/gcrypt/pinentry/pinentry-0.9.0.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/gnupg/gnupg-2.1.1.tar.bz2
 # ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2   # I had some trouble with this.
 https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2
@@ -54,8 +55,10 @@ cd ../libksba-1.3.2/
 ./configure && make && sudo make install && sudo ldconfig
 cd ../npth-1.1/
 ./configure && make && sudo make install && sudo ldconfig
-cd ../gnupg-2.1.1/
+cd ../pinentry-0.9.0/
 ./configure && make && sudo make install && sudo ldconfig
+cd ../gnupg-2.1.1/
+./configure && make && sudo make install && sudo ldconfig #this would like gnutls
 cd ../gmp-6.0.0/
 # These next four lines are for the Odroid U3 only, because /proc/cpuinfo says all four cpus are the same.
 cp config.guess config.guess.backup                    # In case we screw up.
@@ -63,7 +66,7 @@ sed -i '176s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after 
 sed -i '203s/\(null\)/\1 | sort -u/' config.guess      # append 'sort -u' after the word 'null'
 rm config.guess.backup                                 # When we succeed
 ./configure
-make -j5
+make # -j5 tp use all four processors, but that's where I'm still stuck because of assembly problems.
 make check
 sudo make install
 ```
