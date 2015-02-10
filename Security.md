@@ -40,6 +40,9 @@ ftp://ftp.gnutls.org/gcrypt/pinentry/pinentry-0.9.0.tar.bz2
 ftp://ftp.gnutls.org/gcrypt/gnupg/gnupg-2.1.1.tar.bz2
 # ftp://ftp.gnutls.org/gcrypt/gpgme/gpgme-1.5.3.tar.bz2   # I had some trouble with this. Not installing it.
 https://gmplib.org/download/gmp/gmp-6.0.0a.tar.bz2
+https://unbound.net/downloads/unbound-1.5.1.tar.gz
+http://ftp.gnu.org/gnu/libtasn1/libtasn1-4.2.tar.gz
+http://p11-glue.freedesktop.org/releases/p11-kit-0.22.1.tar.gz
 https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
 ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
 # All those files should be in the security_packages.txt
@@ -71,13 +74,21 @@ rm config.guess.backup                                 # When we succeed
 make # -j5 tp use all four processors. When not in tmux, assembly problems occur. Probably terminal settings.
 make check
 sudo make install
+cd ../unbound-1.5.1/
+./configure && make && sudo make install
+cd ../libtasn1-4.2/
+./configure && make && sudo make install
+cd ../p11-kit-0.22.1/
+./configure && make && sudo make install
 cd ../nettle-2.7.1/      # We can't install nettle 3.0 yet, gnutls won't accept it.
 ./configure && make && sudo make install
 cd ../gnutls-3.3.12/
 ./configure
-make   # for some reason it still has trouble finding libassuan and nettle, grr!!!
+make   # for some reason "../lib/.libs/libgnutls.so: undefined reference to `...'" after CCLD psktool. Stuck
 sudo make install
 ```
+
+libdane
 
 ## External Links
 * https://www.gnupg.org/
@@ -85,3 +96,7 @@ sudo make install
 * http://www.gnutls.org/
 * https://gmplib.org/
 * http://www.lysator.liu.se/~nisse/nettle/
+* http://p11-glue.freedesktop.org/p11-kit.html
+* https://www.gnu.org/software/libtasn1/
+* https://unbound.net/
+* http://trousers.sourceforge.net/ - didn't include this though
