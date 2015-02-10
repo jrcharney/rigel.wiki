@@ -50,12 +50,19 @@ TODO: Answer more questions later.
 
 ### URXVT shows 88 colors not 256 colors. WTH?!
 
-I'm currently working on that issue.  Regardless, you should check the following items:
 * Check that `~/.XResources` or `~/.Xdefaults` has `URxvt*terminalName=rxvt-unicode-256color`
 * Check that `~/.bashrc` has `export TERM="rxvt-unicode-256color"`
 * Check that `~/.tmux.conf` has `set -g default-terminal "rxvt-unicode-256color"`
 
-It's a problem I'm currently working on.  But I'm leaning toward it may be something to do with how URXVT is compiled. 
+If all of those are set and you still get two squares when you run the `256colors2.pl` script, you'll need to recompile URXVT.
+
+```
+./configure --enable-256-color && make && sudo make install
+```
+
+## OK, I did all that, everything is working, but my powerline/airline symbols are boxes.
+
+I'm working on this issue now.
 
 ## Xsel and Xperls
 
