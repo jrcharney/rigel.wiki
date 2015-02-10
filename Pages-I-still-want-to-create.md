@@ -20,3 +20,4 @@ Note: This page is kinda Adminstrative, but I'll share it anyway
 * Using diff
 * [Sed](Sed)
 * [Awk](Awk)
+* Whatever makes those XKB indicators work in xset
