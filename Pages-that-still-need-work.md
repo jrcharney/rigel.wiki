@@ -4,3 +4,6 @@ Basically anything that has a `TODO` tag in it.
 * [Python](Python) - Show examples.
 * [Perl](Perl) - Show examples.
 * [Java](Java) - Show examples.
+
+* [Fonts](Fonts)
+* [Packages](Packages)
