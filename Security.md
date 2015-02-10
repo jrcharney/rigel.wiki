@@ -16,6 +16,8 @@ The usual stuff if you haven't installed it.
 sudo apt-get install autogen bison yacc flex
 ```
 
+OpenSSL should also be installed.
+
 ## And the rest from source
 There was quite a bit of stuff to download and extract, so I did everyone a favor and made the `dlxt` script and put the list if files into `security_packages.txt`.
 
@@ -47,6 +49,11 @@ https://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
 ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
 # All those files should be in the security_packages.txt
 
+# Get the Certificate Authority Certificates
+# Gettting this copy is much easier that making your own
+sudo curl -SL https://hg.mozilla.org/releases/mozilla-releases/file/default/security/nss/lib/ckfw/builtins/certdata.txt -o /etc/ssl/ca-bundle.crt
+
+# These two TODO items are something I'm kicking around. Thinking if I could script this installation.
 # TODO: What if we modified the gmp-6.0.0/config.guess file first?
 # TODO: Can we not do 'make check' for gmp?
 
@@ -82,13 +89,12 @@ cd ../p11-kit-0.22.1/
 ./configure && make && sudo make install
 cd ../nettle-2.7.1/      # We can't install nettle 3.0 yet, gnutls won't accept it.
 ./configure && make && sudo make install
+sudo unbound-anchor -a "/etc/unbound/root.key" # I doubt this will do anything, but try it anyway.
 cd ../gnutls-3.3.12/
-./configure
+./configure # --with-default-trusted-store-file=/etc/ssl/ca-bundle.crt
 make   # for some reason "../lib/.libs/libgnutls.so: undefined reference to `...'" after CCLD psktool. Stuck
 sudo make install
 ```
-
-libdane
 
 ## External Links
 * https://www.gnupg.org/
@@ -100,3 +106,4 @@ libdane
 * https://www.gnu.org/software/libtasn1/
 * https://unbound.net/
 * http://trousers.sourceforge.net/ - didn't include this though
+* http://www.linuxfromscratch.com/blfs/view/stable/postlfs/cacerts.html
