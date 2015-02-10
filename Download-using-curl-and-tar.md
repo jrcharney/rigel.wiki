@@ -23,6 +23,12 @@ curl -SLO http://www.someplace.com/path/to/some_doc.php
 * The argument `-L` will follow any redirected path, especially if the file I download isn't `some_doc.php` but `some_doc.txt`
 * The argument `-O` will download the target to a file.  This is important otherwise the terminal will spill out a bunch of binary jibberish that will junk up the terminal if the file you download is a compressed file or a binary.
 
+To save it as a different name
+```
+curl -SL http://www.someplace.com/path/to/some_doc.php -o file.html
+```
+Small `-o` not big `-O` in this case.
+
 ## Tar only
 __Tar__ is used for _archiving_, that is bundling a set of files together.  When using [GCC](GCC)'s `gcc` or `g++` to archive, the program `ar` is used to archive a set of files together which some people call a _library_.  If such a library is compiled, it is often called a _shared object_.  Tar is not used for that purpose.
 
