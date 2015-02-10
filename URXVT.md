@@ -11,6 +11,7 @@ URXVT does support 256 colors, but by default it will only support 88 colors.  T
 
 Surely, in 2015 (when this page is written), Schmorp has made some improvements, and thanks to a little help from the guys in the `##linux` chat room on FreeNode, the proper way to install URXVT, *with* 256 colors, not 88 is to install it from source, like this.
 
+(One more thing if you haven't installed [Perl 5](Perl) before installing URXVT from source, do so.  Your computer may have Perl installed by default, but it's like the barebones version.  It won't hurt to do this.)
 ```
 ./configure --enable-256-color && make && sudo make install
 ```
