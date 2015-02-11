@@ -61,9 +61,58 @@ If all of those are set and you still get two squares when you run the `256color
 ./configure --enable-256-color && make && sudo make install
 ```
 
-## OK, I did all that, everything is working, but my powerline/airline symbols are boxes.
+### OK, I did all that, everything is working, but my powerline/airline symbols are boxes.
 
 I'm working on this issue now.
+
+### URXVT "unable to load base fontset"?
+
+So you think you've finally flipped the switch well enough that you've decided to install URXVT on your desktop computer the same way you did on your Odroid, when
+
+```
+$ urxvt
+urxvt: unable to load base fontset, please specify a valid one using -fn, aborting.
+```
+
+So you check your `.Xresources` file, sure enough you have your fonts set up.
+```
+URxvt*font:            xft:Liberation Mono for Powerline:size=10
+URxvt*boldFont:        xft:Liberation Mono for Powerline:bold:size=10
+URxvt*italicFont:      xft:Liberation Mono for Powerline:italic:autohint=true:size=10
+URxvt*boldItalicFont:  xft:Liberation Mono for Powerline:bold:italic:autohint=true:size=10
+! Decrease the letter space by one pixel
+URxvt*letterSpace: -1
+```
+
+You've checked `fc-list` to see that the font is in the valid list of fonts.
+
+Then you look at the options you have enabled on your Odroid's version of URXVT using `urxvt --help` and scrolling up using [tmux](tmux) (`^B PgUp`) to the first line that says `options:`
+
+```
+# Odroid
+options: perl,xft,styles,combining,blink,iso14755,encodings=eu+vn+jp+jp-ext+kr+zh+zh-ext,fade,tr
+ansparent,tint,XIM,frills,selectionscrolling,wheel,slipwheel,cursorBlink,pointerBlank,scrollbars
+=plain+rxvt+NeXT+xterm
+```
+
+```
+# Desktop
+options: perl,styles,combining,blink,iso14755,encodings=eu+vn+jp+jp-ext+kr+zh+zh-ext,fade,XIM,frills,selectionscrolling,wheel,slipwheel,cursorBlink,pointerBlank,scrollbars=plain+rxvt+NeXT+xterm
+```
+
+Notice something missing?
+
+A check with `pkg-config xft --libs` should return `-lXft`.  If it doesn't we may have to get something
+
+dpkg --status
+
+More than likely, you'll want tp recompile urxvt again this time include `--enable-xft`.  And since we've noticed transparency is also missing, `--enable-transparency` too.
+
+```
+./configure --enable-256-color --enable-xft --enable-transparency && make && sudo make install
+```
+
+TODO: I'm still working on that problem.  At least it is working on my Odroid.
 
 ## Xsel and Xperls
 
