@@ -150,21 +150,8 @@ These instructions assume you have that done and that you don't have an SD card 
 4. Repeat steps 1 and 2 but take note of any new devices or partitions in that list.  We'll call the device that shows up `/dev/sdd` and the first partition (if there is one) `/dev/sdd1`.  If there is a `/dev/sdd2`, this device will likely need to be formatted first or you will need to use a different microSD card.  If you have a used card that you are willing to format, continue to step 5.
 5. `sudo umount /dev/sdd*` to unmount all partitions on `/dev/sdd` and/or the device itself. But don't remove the microSD card.  Take note that `umount` is spelled with only one "n" in it.
 6. Repeat steps 1 and 2 again. The `df` command will not show `/dev/sdd` or any of its partitions (if there were any), but the `ls` command will still show `/dev/sdd` as well as any of its partitions (if there are any) still in the `/dev/` directory.
-7. Assuming you have `tmux` running, `Control+B "` to split the screen in half. Youcan bounce between these windows using `Control+B` followed by the Up or Down arrow keys.  Keep in mind, this happens if you do the arrow commands immediately following the `Control+B`.
-8. In one of the two windows (prefereably the top window which you can go to using the tmux commanD `CTRL+B Up_arrow`), execute `sudo dd if=/dev/zero of=/dev/sdd bs=4M &` This is probably the most dangerous step, but I'll explain why at the bottom.  Basically, we are telling `dd` ("disk destroyer" as some people call it") write a bunch of zeros as the input file and it will write that to output file which is the entire disk obliterating any partitions on it.  The ampersand (`&`) tells the computer to run this in the background.
-9. In the next window frame (using tmux command `CTRL+B Down_Arrow`), execute `watch -n5 'sudo pkill -USR1 -n -x dd'`.  This will trigger the output in the other window to show message update every few minutes on how the `dd` command is doing.  (NOTE: If you run this command and the line wrapping looks funky, it may have something to do with your terminal settings, it's because you executed it in the same window frame as the previous `dd` command.  It's OK, but you should have run the `dd` and the `watch` commands in two different frames in tmux.  Also, do not add an ampersand to the end of this command, you'll need it to run in the foreground anyway.
-10.  When the `dd` reports that can't write to the the disk anymore (that is, it shows a message like ` dd: error writing ‘/dev/sdd’: No space left on device`, you terminate the `watch` command with a `Control+C`.  Alternatively, if you haven't seen the "No space left on device" message, but do see something like this (with a 32GB microSD card, btw), you might be OK to CTRL+C.
-
-   ```
-863+1 records in
-863+1 records out
-3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
-863+1 records in
-863+1 records out
-3620732928 bytes (3.6 GB) copied, 380.71 s, 9.5 MB/s
-   ```
-
-11. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
+7. Assuming you have [Pipe Viewer](http://www.ivarch.com/programs/pv.shtml),`pv`, installed, run this command to format the SD card: `sudo dd if=/dev/zero bs=4M | pv | sudo dd of=/dev/sdd`.  I'd also recommend doing this command inside of `tmux` so that you can `CONTROL+B` to another tab and do something else while you wait.  This is probably the most dangerous step, but I'll explain why at the bottom.  Basically, we are telling `dd` ("disk destroyer" as some people call it") write a bunch of zeros as the input file and it will write that to output file which is the entire disk obliterating any partitions on it.  Using `pv`, we can see how much progress has been made, how much time has elapsed during this process, and the rate of which the format is being done.
+8. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
 
 If for some reason the block device doesn't mount up again after a wipe, you may have to [mount the device manually](https://github.com/jrcharney/rigel/wiki/Mounting%20devices%20manually).
 
@@ -180,13 +167,13 @@ Also, it is important that you use the `bs` (block size) attribute for the `dd` 
 
 ## Writing an image to the file.
 
-The procedure for writing an image to an SD card is very similar to wiping it.  Only instead of using this command on step 8:
+The procedure for writing an image to an SD card is very similar to wiping it.  Only instead of using this command on step 7:
 ```bash
-sudo dd if=/dev/zero of=/dev/sdd bs=4M &
+sudo dd if=/dev/zero bs=4M | pv | sudo dd of=/dev/sdd bs=4M
 ```
 You use this command
 ```bash
-sudo dd if=kodos_linux_armhf-20150121.img of=/dev/sdd bs=4M &
+sudo dd if=kodos_linux_armhf-20150121.img bs=4M | pv | sudo dd of=/dev/sdd bs=4M
 ```
 where `kodos_linux_armhf-20150121.img` is the name of the image file you created.  (Obviously that is a fake file name. It's what I could come up with on such short notice.)
 
