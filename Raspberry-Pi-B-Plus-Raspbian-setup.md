@@ -67,6 +67,41 @@ I will post links to these items from a site that seems trustworthy enough in th
 22. Finally, I wouldn't mess with the Update option. Just don't.  (This step probably should be moved in the future so it is one of the first things done.)
 23. Everything should be set to go. Go to the main menu. Right arrow twice to select `FINISH`.
 24. `sudo reboot` to make those changes happen.
+25. The next thing we need to do is set up Wifi.  Assuming you inserted the USB Wifi dongle, using the `nano` editor (since we don't have `vim` installed yet), `sudo nano /etc/network/interfaces` and make the changes according to the  New part of the **/etc/network/interfacces** section. Press `CTRL+O`, press enter, then press `CTRL+X`.
+26. `sudo service networking reload`. If successful, when you run `ifconfig` the `wlan0` section should have an `inet addr` line with something like 192.168.1.something.
+27. `sudo apt-get update && sudo apt-get upgrade -y` to update any software.
+28. `sudo reboot` one more time and you are ready to roll...of course you'll still want to install some software.
+
+## /etc/network/interfaces
+Old
+
+```
+auto lo
+
+iface lo inet loopback
+iface eth0 inet dhcp
+
+allow-hotplug wlan0
+iface wlan0 inet manual
+wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
+iface default inet dhcp
+```
+
+New
+
+```
+auto lo
+
+iface lo inet loopback
+iface eth0 inet dhcp
+
+allow-hotplug wlan0
+auto wlan0
+
+iface wlan0 inet dhcp
+	wpa-ssid "<Networkname>"
+	wpa-psk "<Networkpassword>"
+```
 
 ## A few caveats!
 * **Raspberry Pi is SLOOOOOOOOW.** [insert turtle emoji here].  If you are looking for something faster, I would suggest using an ODroid.  The Kodos project has the instructions for building an Odroid lapdock.
