@@ -4,7 +4,9 @@ As much as Rigel, and especially Kodos, is supposed to be a different distro fro
 
 The Odroid U3 is a SBC with 16x more CPU power than the Raspberry Pi B+.  With a 1.7GHz Samsung Exynos 4412 Quad Core processor and 2 GB DRAM, it is totally worth paying the $35 if you get if shipped from Korea. (The shipping might be cheaper now that there are distributors in the EU, US, and UK now.)  The praises of this credit-card-size device are worth repeating.
 
-The only thing
+It should be noted as of debian-wheezey-lxde-20140910.img, you DO NOT need an Ethernet cable to establish the initial internet connection with the device. Although, if Wifi doesn't launch in the begining, you should probably unplug the Wifi dongle and plug it back in..
+
+## Setup process
 
 1. [Burn Debian Wheezy to SD Card](SD Card formatting and image mounting).
 2. Plug the SD card into the Odroid.
