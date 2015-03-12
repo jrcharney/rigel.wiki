@@ -150,8 +150,9 @@ These instructions assume you have that done and that you don't have an SD card 
 4. Repeat steps 1 and 2 but take note of any new devices or partitions in that list.  We'll call the device that shows up `/dev/sdd` and the first partition (if there is one) `/dev/sdd1`.  If there is a `/dev/sdd2`, this device will likely need to be formatted first or you will need to use a different microSD card.  If you have a used card that you are willing to format, continue to step 5.
 5. `sudo umount /dev/sdd*` to unmount all partitions on `/dev/sdd` and/or the device itself. But don't remove the microSD card.  Take note that `umount` is spelled with only one "n" in it.
 6. Repeat steps 1 and 2 again. The `df` command will not show `/dev/sdd` or any of its partitions (if there were any), but the `ls` command will still show `/dev/sdd` as well as any of its partitions (if there are any) still in the `/dev/` directory.
-7. Assuming you have [Pipe Viewer](http://www.ivarch.com/programs/pv.shtml),`pv`, installed, run this command to format the SD card: `sudo dd if=/dev/zero bs=4M | pv | sudo dd of=/dev/sdd`.  I'd also recommend doing this command inside of `tmux` so that you can `CONTROL+B` to another tab and do something else while you wait.  This is probably the most dangerous step, but I'll explain why at the bottom.  Basically, we are telling `dd` ("disk destroyer" as some people call it") write a bunch of zeros as the input file and it will write that to output file which is the entire disk obliterating any partitions on it.  Using `pv`, we can see how much progress has been made, how much time has elapsed during this process, and the rate of which the format is being done.
-8. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
+7. This will be important for the next step. Type `sudo echo ""`.  The importance of this is so that when the `pv` command that is used in the next step is used, the `sudo` prompt is not called and exposes your root password or any other wierd behavior.
+8. Assuming you have [Pipe Viewer](http://www.ivarch.com/programs/pv.shtml),`pv`, installed, run this command to format the SD card: `sudo dd if=/dev/zero bs=4M | pv | sudo dd of=/dev/sdd`.  I'd also recommend doing this command inside of `tmux` so that you can `CONTROL+B` to another tab and do something else while you wait.  This is probably the most dangerous step, but I'll explain why at the bottom.  Basically, we are telling `dd` ("disk destroyer" as some people call it") write a bunch of zeros as the input file and it will write that to output file which is the entire disk obliterating any partitions on it.  Using `pv`, we can see how much progress has been made, how much time has elapsed during this process, and the rate of which the format is being done.
+9. `sync` and remove the microSD card. The `sync` command will write any data buffered (saved) in the memory out the the disk and make it safe to disconnect the Micro SD card.  This will be quick.
 
 If for some reason the block device doesn't mount up again after a wipe, you may have to [mount the device manually](https://github.com/jrcharney/rigel/wiki/Mounting%20devices%20manually).
 
@@ -167,7 +168,7 @@ Also, it is important that you use the `bs` (block size) attribute for the `dd` 
 
 ## Writing an image to the file.
 
-The procedure for writing an image to an SD card is very similar to wiping it.  Only instead of using this command on step 7:
+The procedure for writing an image to an SD card is very similar to wiping it.  Only instead of using this command on step 8:
 ```bash
 sudo dd if=/dev/zero bs=4M | pv | sudo dd of=/dev/sdd bs=4M
 ```
