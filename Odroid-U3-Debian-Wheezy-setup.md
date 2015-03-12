@@ -47,6 +47,7 @@ It should be noted as of `debian-wheezey-lxde-20140910.img`, you DO NOT need an 
 8. Install URXVT
 9. Install Weechat
 10. SDR stuff for AX.25
+11. Change the locale?
 
 ### No Sound for Lapdocks sorry.
 There are several ways to configure HDMI.  If you are using a Motorola Atrix Lapdock, select option 5 (`1280x720 (720p) Using generic timings (NO-EDID)`) then press enter to select OK and press enter again to select OK again.  The pitfall with using this is that you won't have sound working.  (I still need to tak to mdrjr about this.)  The good new is that everything will look right.
