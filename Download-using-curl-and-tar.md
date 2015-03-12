@@ -1,4 +1,4 @@
-Throughout this wiki, I've ben showing how to download stuff using the utilities __curl__ and __tar__ such that we can avoid 
+Throughout this wiki, I've been showing how to download stuff using the utilities __curl__ and __tar__ such that we can avoid 
 
 ## Curl and Tar
 Just as using [Git](git) command like `git clone`, `git pull`, `git checkout` downloads a set of files like they are as a directory, I like to let `curl` and `tar` emulate that behavior when downloading something.  And such stuff is put into my `~/Software` folder when ever it is a git repo or compressed archive that isn't of my own handy work.  (PROTIP: This is a good practice.  Put your stuff in `~/Projects` and other people's stuff in `~/Software`, and put it inside another folder if you get something from GitHub or BitBucket to remember who makes it (i.e. `/Software/jrcharney/rigel`.)
@@ -29,10 +29,25 @@ curl -SL http://www.someplace.com/path/to/some_doc.php -o file.html
 ```
 Small `-o` not big `-O` in this case.
 
+### What about Sourceforge links?
+Sourceforge has been the home of a lot of projects for more than a decade. However, be careful when you try to download packages from that site. Let's look at this link for example.
+
+```
+http://sourceforge.net/projects/levent/files/libevent/libevent-2.1/libevent-2.1.5.beta.tar.gz/download
+```
+
+The thing that spoils this link is that the `/download` part at the end takes you to the page where SourceForge picks a mirror to download it. `curl` doesn't handle this well.
+
+The solution to this problem is to remove the `/download` part before you run it.
+
+```
+curl -SL http://sourceforge.net/projects/levent/files/libevent/libevent-2.1/libevent-2.1.5.beta.tar.gz | tar xzv
+```
+
 ## Tar only
 __Tar__ is used for _archiving_, that is bundling a set of files together.  When using [GCC](GCC)'s `gcc` or `g++` to archive, the program `ar` is used to archive a set of files together which some people call a _library_.  If such a library is compiled, it is often called a _shared object_.  Tar is not used for that purpose.
 
-Tar is used for archiving, but often it is paired up with a compression programm like `gzip`, `bzip2`, or `xz`.
+Tar is used for archiving, but often it is paired up with a compression program like `gzip`, `bzip2`, or `xz`.
 
 ### Extracting example
 ```
