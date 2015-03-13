@@ -30,6 +30,8 @@ curl -SL http://www.someplace.com/path/to/some_doc.php -o file.html
 Small `-o` not big `-O` in this case.
 
 ### What about Sourceforge links?
+TODO: This section needs to be fixed. Some of the information is dubious.
+
 Sourceforge has been the home of a lot of projects for more than a decade. However, be careful when you try to download packages from that site. Let's look at this link for example.
 
 ```
