@@ -51,14 +51,14 @@ I will post links to these items from a site that seems trustworthy enough in th
 6. Another prompt may show up asking to select a default locale.  I would recommend selecting `en_US.UTF-8` then pressing enter. If anything we can reconfigure this later with `sudo dpkg-reconfigure locale`.
 7. When that is done, we find ourselves back at the main menu. Select Item 4 again and press Enter and this time `Change Timezone`, Item 2, then press enter.
 8. Again, since we're in America, we can select `US` from the list then press Enter.  Since I am in the Central Time zone, I'll select `Central` then press enter.  Keep in mind, Raspberry Pi does not have a clock battery, so in order for the computer to since with the Atomic Clock, it needs to find an Internet Conenction. We'll need to deal with that later.  Also, we can reconfigure our timezone later if need be with `sudo dpkg-reconfigure tzdata`.
-9. Option 4 and Enter again one last time to set our keyboard.  Select `Change Keyboard Layout`, Item 3, then press enter.  Again, the British keyboard layout is in effect.  If we don't set this to something more America, the keyboard will not type correctly.  Also, because I like to converse in Spanish sometimes, I'll want to set up my keyboard to allow me to input Spanish characters.  This step will be very important if you are taking Spanish, French, Portugese, or German: We're going to enable the Alt Greater (AltGr) key, that is the right Alt key, to type special characters.
+9. Option 4 and Enter again one last time to set our keyboard.  Select `Change Keyboard Layout`, Item 3, then press enter.  Again, the British keyboard layout is in effect.  If we don't set this to something more America, the keyboard will not type correctly.  Also, because I like to converse in Spanish sometimes, I'll want to set up my keyboard to allow me to input Spanish characters.  This step will be very important if you are taking Spanish, French, Portuguese, or German: We're going to enable the Alt Greater (AltGr) key, that is the right Alt key, to type special characters.
 10. Select `Generic 105-key (Intl) PC` then press Enter.  Scroll to the bottom and select `Other` then press Enter. Select `English US` then press Enter.  Select `English (US) - English (international AltGr dead keys)` (NOT `English (US) - English (US, international AltGr dead keys)`!) then press enter. Select `The default for the keyboard layout` and press Enter. Select `No compose key` then press Enter. Select `No` then press Enter.  If we need to fix anything, we can use `sudo dpkg-reconfigure keyboard-configuration` later.
 11. If you have the camera module, you can go to `Enable Camera`, Item 5, press enter, then select Enable, then press enter.  Otherwise, you can skip this step.
 12. You don't need to use `Add Rastrack`, so skip that too.
 13. Unless you have like a dozen Raspberry Pis you are willing to sacrifice, I'd also recommend skipping Overclock.
 14. Select `Advanced Options`, Item 8, then press Enter. More than likely, after setting each one of these settings, you'll be sent back to the main menu. Just remember to come back here.
 15. If you have this set up in an Lapdock setup, you don't need to worry about setting up the Overscan unless you actually see black bars. Se we can skip that.
-16. You should change the host name of you device. Select `Hostname`, Item 2, and press Enter. Press Enter again. The default is `raspberrypi`. Type in the new name then presse Enter.
+16. You should change the host name of you device. Select `Hostname`, Item 2, and press Enter. Press Enter again. The default is `raspberrypi`. Type in the new name then press Enter.
 17. Let's not mess with the memory split. The default is 64 (64 MB), but for now we'll keep it as is.
 18. `SSH` should definitely be enabled for Raspberry Pi. Select `SSH`, Item 4, press enter, then select `Enable`, then press Enter. Press Enter again.  This will allow us to talk to the Pi from another computer using an SSH program like PuTTY on Windows or the `ssh` command on Linux.
 19. I'm not familiar with with what Device Tree does, so lets skip that. If you are in the prompt, you can press Escape and nothing should change.
@@ -67,7 +67,7 @@ I will post links to these items from a site that seems trustworthy enough in th
 22. Finally, I wouldn't mess with the Update option. Just don't.  (This step probably should be moved in the future so it is one of the first things done.)
 23. Everything should be set to go. Go to the main menu. Right arrow twice to select `FINISH`.
 24. `sudo reboot` to make those changes happen.
-25. The next thing we need to do is set up Wifi.  Assuming you inserted the USB Wifi dongle, using the `nano` editor (since we don't have `vim` installed yet), `sudo nano /etc/network/interfaces` and make the changes according to the  New part of the **/etc/network/interfacces** section. Press `CTRL+O`, press enter, then press `CTRL+X`.
+25. The next thing we need to do is set up Wifi.  Assuming you inserted the USB Wifi dongle, using the `nano` editor (since we don't have `vim` installed yet), `sudo nano /etc/network/interfaces` and make the changes according to the  New part of the **/etc/network/interfaces** section. Press `CTRL+O`, press enter, then press `CTRL+X`.
 26. `sudo service networking reload`. If successful, when you run `ifconfig` the `wlan0` section should have an `inet addr` line with something like 192.168.1.something.
 27. `sudo apt-get update && sudo apt-get upgrade -y` to update any software.
 28. `sudo reboot` one more time and you are ready to roll...of course you'll still want to install some software.
@@ -90,18 +90,25 @@ iface default inet dhcp
 New
 
 ```
+#loopback
 auto lo
 
+# ethernet
 iface lo inet loopback
 iface eth0 inet dhcp
 
-allow-hotplug wlan0
+# wlan (dhcp config)
 auto wlan0
-
+allow-hotplug wlan0
 iface wlan0 inet dhcp
 	wpa-ssid "<Networkname>"
 	wpa-psk "<Networkpassword>"
 ```
+
+
+As much as I'm not a fan of setting up WiFi like this in this fashion, it is necessary as, `wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf` will not work unless `iface wlan0 inet manual`.
+
+But I really want to set up Wicd to handle my connections not the Wifi GUI that Raspberry Pi still comes with.
 
 ## A few caveats!
 * **Raspberry Pi is SLOOOOOOOOW.** [insert turtle emoji here].  If you are looking for something faster, I would suggest using an ODroid.  The Kodos project has the instructions for building an Odroid lapdock.
