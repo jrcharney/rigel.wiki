@@ -18,7 +18,7 @@ cd ../tmux-1.9a/
 ./configure && make && sudo make install
 ```
 
-Once that is done, you can run 
+Once that is done, you can run `tmux`.
 
 ## See Also
 * [Vim](Vim)
