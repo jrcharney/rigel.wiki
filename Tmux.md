@@ -18,6 +18,12 @@ cd ../tmux-1.9a/
 ./configure && make && sudo make install
 ```
 
+Once that is done, you can run 
+
+## See Also
+* [Vim](Vim)
+* [Powerline](Powerline)
+
 ## External Links
 * http://tmux.sourceforge.net/
 * http://libevent.org/
