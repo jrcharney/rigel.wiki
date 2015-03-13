@@ -108,7 +108,9 @@ iface wlan0 inet dhcp
 
 As much as I'm not a fan of setting up WiFi like this in this fashion, it is necessary as, `wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf` will not work unless `iface wlan0 inet manual`.
 
-But I really want to set up Wicd to handle my connections not the Wifi GUI that Raspberry Pi still comes with.
+The reason I am not keen about doing it this way is that you have to change the settings manually and still need to know what the local networks are.  Odroid users don't have to worry about this because a GUI boots up on start up and is way better than what Raspberry Pi uses.
+
+But I really want to set up [Wicd](Wicd) to handle my connections not the Wifi GUI that Raspberry Pi still comes with.  Which is why this section is still under construction.
 
 ## A few caveats!
 * **Raspberry Pi is SLOOOOOOOOW.** [insert turtle emoji here].  If you are looking for something faster, I would suggest using an ODroid.  The Kodos project has the instructions for building an Odroid lapdock.
