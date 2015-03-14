@@ -6,7 +6,7 @@ While everyone is entitled to their opinion on which text editor you should use 
 To install Vim, we need to install Mercurial.  Mercurial is a software tracking software a lot like Git, CVS, or Subversion. I'm not as interested at installing Mercurial from source as I am with Vim.  So for Debian/Raspbian, do this.
 
 ```
-sudo apt-get install mercurial` to install Mercurial
+sudo apt-get install mercurial
 ```
 
 Once that is installed, install Vim from source.
