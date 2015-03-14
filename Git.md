@@ -18,6 +18,15 @@ Installing Git has pretty much been done for you on most Debian or Fedora based 
 
 I'll eventually post some curl instructions to download that dummy file for you to fill out the name and email fields later.
 
+Alternatively, you can use
+```
+$ git config --global user.name "John Doe"
+$ git config --global user.email johndoe@example.com
+$ git config --list                                      # see settings that were set
+```
+
+But doing the the first way is OK and completes a few important items like setting the editor, the end of line, and showing colors.
+
 ## Use git to clone a project
 The easiest thing you can do with git is clone a project.  Pretty much, all you do is download the project as well as any changes that occured to it.
 
