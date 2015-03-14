@@ -1,3 +1,5 @@
+TODO: I want to ad a section about [Jekyll](http://jekyllrb.com/) later.
+
 __Ruby__ is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
 
 ## Install Ruby using RVM
@@ -125,3 +127,5 @@ TODO: Explain what at gem is.
 * http://jruby.org/
 * https://github.com/carlhuda/janus
 * https://github.com/wayneeseguin/rvm
+* http://jekyllrb.com/
+* http://jekyllrb.com/docs/deployment-methods/
