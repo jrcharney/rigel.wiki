@@ -2,6 +2,61 @@ __Vim__ is the must know text editor for [Linux](Linux) and usable for any other
 
 While everyone is entitled to their opinion on which text editor you should use (be it `emacs`, `nano`, `gedit`, etc.), Vim is how we roll with [Rigel](Rigel).
 
+## Installation
+To install Vim, we need to install Mercurial.  Mercurial is a software tracking software a lot like Git, CVS, or Subversion. I'm not as interested at installing Mercurial from source as I am with Vim.  So for Debian/Raspbian, do this.
+
+```
+sudo apt-get install mercurial` to install Mercurial
+```
+
+Once that is installed, install Vim from source.
+
+```
+cd ~/Software
+hg clone https://vim.googlecode.com/hg/ vim
+# Update to the latest version of vim.
+cd vim
+hg pull
+hg update
+# Build and install.
+cd src
+make				# if you built Vim before, 'make disclean' before you 'make'.
+sudo make install
+# Protip: do those last two steps using this command: 'make && sudo make install'.
+```
+
+Once that is done you are ready to set up vim...well, almost.  You'll need to set up `~/.vimrc`.
+
+## ~/.vimrc
+Vim is set up but there is no `~/.vimrc` file.  So typing will be difficult.  For your convience (as well as my own), here is a simple `~/.vimrc` file.  You should put a copy both in your home directory (`/home/username`) and if you an adminstrator, your `/root` directory.
+
+```
+" File: ~/.vimrc
+" Info: Vim startup settings. (Use this for root.  If you have SPF13 or Janus installed, don't use this
+"       use ~/.vimrc.local instead otherwise, you can use this file.
+set nocp                    " Use Vim defaults
+set shell=/bin/bash         " Set the shell to Bash
+set bg=dark                 " set background to dark
+filetype plugin indent on   " Automatically detect file types
+syntax on                   " Use code syntax
+set showmode                " Show the current mode in the status line
+set nu                      " Enable line numbers
+set ai                      " Enable auto-indent
+set sc                      " Show partial commands
+set noincsearch             " Do not search as you time. (Learn RegEx, it is better.)
+set noexpandtab             " Do not expand tabs into spaces
+set backspace=indent,eol,start	" Have backspace work like in most other applications
+```
+
+You could type all that or you can `curl` a copy of that file from my Lunarize repo.
+```
+cd ~
+curl -SL https://raw.githubusercontent.com/jrcharney/lunarize/master/vimrc -o .vimrc
+sudo cp .vimrc /root
+```
+
+That last line is important for using `vim` when you are root.
+
 ## Copypasta like a boss
 Here's what you need to know about a few vim commands:
 
@@ -46,6 +101,7 @@ For more information see
 * [awk](awk)
 * [PERL](PERL)
 * [Bash](Bash)
+* [nano](Nano)
 
 ## External Links
 * [Vim Homepage](http://www.vim.org/)
