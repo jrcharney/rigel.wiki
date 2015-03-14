@@ -18,6 +18,12 @@ Namely, add this line at the top of `~/.bashrc` (but after the header comments),
 
 It might be important to brows the directories inside `/usr/share/terminfo/` first to see what is available.  Check the `s/` and `x/` (specifically anything starting with `xt`) directories in that directory.
 
+If you want to see how it work, close the terminal then reopen it, then (prefereibly in your `~/Sandbox` directory)
+```
+curl -SLO http://www.robmeerman.co.uk/_media/unix/256colors2.pl
+perl 256colors2.pl
+```
+
 ## screen-256color vs. xterm-256color vs. xterm+256color
 
-TODO: Finish this page.
+TODO: Finish this page.  It's done well enough but there could be more.
