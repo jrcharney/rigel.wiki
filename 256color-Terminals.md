@@ -24,6 +24,8 @@ curl -SLO http://www.robmeerman.co.uk/_media/unix/256colors2.pl
 perl 256colors2.pl
 ```
 
+TODO: How did I get tmux to reconginze 256 colors?  (Post it here and on the TMUX page.)
+
 ## screen-256color vs. xterm-256color vs. xterm+256color
 
 TODO: Finish this page.  It's done well enough but there could be more.
