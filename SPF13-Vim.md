@@ -1,5 +1,7 @@
 __SPF13-Vim__ is a suite of [Vim](Vim) plugins that lets `vim` behave more like an [IDE](Interactive Development Environment).  There is another suite similiar to this call [Janus](Janus) which is used more for [Ruby](Ruby) development.
 
+My recommendation: DON'T INSTALL THIS!
+
 ## Pros and Cons
 ### Pros
 * Pop up menu auto completion for new words.
@@ -12,8 +14,20 @@ __SPF13-Vim__ is a suite of [Vim](Vim) plugins that lets `vim` behave more like 
 * List mode is enabled by default. (Why?)
 * Fancy quotes enabled when you create a new text file or edit an exiting one. (Please don't!)
 * V-Line selection is a P.I.T.A. (See my [Vim](Vim) page on how to copypasta like a boss rather than a chump.)
+* Using SPF13 over SSH sucks.  Thus a I changed my mind about installing it. But if you want to follow the installation instructions.
 
-But despite all the cons, SPF13 is still worth installing.
+## Uninstallation Instructions
+So you installed SPF13.  You tried to make using it as friendly as possible. And yet, it was as comfortable as dental surgery.
+
+Fortunately, the SPF13 guy realized this and made an uninstallation script.  However, when you finish using it, so will your `.vimrc.local` file and the `~/.vim` directory. So **BACK UP ANYTHING THAT IS YOURS FIRST!**
+
+```
+cd ~
+bash .spf13-vim-3/uninstall.sh
+curl -SL https://github.com/jrcharney/lunarize/blob/master/vimrc -o .vimrc
+```
+
+Any plugins or color themes you will need to reinstall.
 
 ## Installation Instructions
 Using SPF13 is not recommened for new vim users, as new vim users should understand how vim works on its own first before delving into the use of power tools like SPF13.  Once you know the basics, and are comfortable doing quite a bit of stuff, then you should decide if SPF13 is right for you.
