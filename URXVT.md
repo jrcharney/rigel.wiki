@@ -63,7 +63,9 @@ If all of those are set and you still get two squares when you run the `256color
 
 ### OK, I did all that, everything is working, but my powerline/airline symbols are boxes.
 
-I'm working on this issue now.
+I'm working on this issue.
+
+If you are using PuTTY to access another computer running Powerline/Airline, you may be S.O.L.  I'll think of something, but don't hold your breathe.  Installing the Powerline fonts will help, but Windows (either using Cygwin or PuTTY) will likely need to put the fonts elsewhere.
 
 ### URXVT "unable to load base fontset"?
 
@@ -113,6 +115,10 @@ More than likely, you'll want tp recompile urxvt again this time include `--enab
 ```
 
 TODO: I'm still working on that problem.  At least it is working on my Odroid.
+
+### "urxvt: can't open display :0, aborting."
+
+The X server isn't running.  Raspberry Pi users `startx`.  If you are using Cygwin or PuTTY on Windows, sorry, I'm stumped.  I've installed a bunch of other stuff and still didn't get anything.  IDK, maybe I'll find something someday to get it to work.
 
 ## Xsel and Xperls
 
