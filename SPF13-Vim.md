@@ -1,6 +1,6 @@
 __SPF13-Vim__ is a suite of [Vim](Vim) plugins that lets `vim` behave more like an [IDE](Interactive Development Environment).  There is another suite similiar to this call [Janus](Janus) which is used more for [Ruby](Ruby) development.
 
-My recommendation: DON'T INSTALL THIS!
+My recommendation: **DON'T INSTALL THIS!**  (╯°□°）╯︵ ┻━┻
 
 ## Pros and Cons
 ### Pros
@@ -29,7 +29,12 @@ curl -SL https://github.com/jrcharney/lunarize/blob/master/vimrc -o .vimrc
 
 Any plugins or color themes you will need to reinstall.
 
+## What should I do instead?
+Install what you want. But do it right!  (Instructions to follow, soon.)
+
 ## Installation Instructions
+If you do decide to do this anyway here's what I had to say before I added the two previous sections of this article.
+
 Using SPF13 is not recommened for new vim users, as new vim users should understand how vim works on its own first before delving into the use of power tools like SPF13.  Once you know the basics, and are comfortable doing quite a bit of stuff, then you should decide if SPF13 is right for you.
 
 It is not necessary to install Pathogen to use SPF13 since SPF13 uses Vundle to set up Vim plugins.
@@ -45,7 +50,7 @@ Coming soon.  Might just rename this "SPF Serenity".
 ### Airline doesn't show Powerline style symbols and chevrons
 See my [Airline](Airline) page on how to fix that.
 
-### List mode is enabled, tabs are converted to spaces, hidden characteers are showing, Dogs and Cats are living together! Utter chaos!
+### List mode is enabled, tabs are converted to spaces, hidden characters are showing, Dogs and Cats are living together! Utter chaos!
 
 Let's fix most of the madness.  Open `~/.vimrc.local`.  If it doesn't exist, create it.  If you need help, try using another text editor like `nano`, `gedit`, or `leafpad`.
 
