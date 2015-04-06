@@ -3,7 +3,7 @@ TODO: I want to ad a section about [Jekyll](http://jekyllrb.com/) later.
 __Ruby__ is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
 
 ## Install Ruby using RVM
-The easiest way to install RVM, which is also the eaisest way to install [Ruby on Rails](Ruby on Rails) and [JRuby](JRuby), a Ruby implementation built ontop of the Java Virtual Machine.
+The easiest way to install RVM, which is also the easiest way to install [Ruby on Rails](Ruby on Rails) and [JRuby](JRuby), a Ruby implementation built ontop of the Java Virtual Machine.
 
 __WARNING!__ If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the RVM installation stuff might not install right within it.
 
@@ -17,6 +17,8 @@ source ~/.rvm/scripts/rvm                                  # Activate RVM
 rvm requirements                                           # See any dependency requirements
 echo 'export PATH="$PATH:$HOME/.rvm/bin"' >> ~/.profile    # Add the RVM path to $PATH
 ```
+
+In lieu of using the `rails` argument in the curl command, you can run `gem install rails` later.  This would be recommended if you are thinking about using Jekyll instead of Ruby on Rails or if you are installing Ruby for Raspberry Pi.
 
 NOTE: RVM will look for these packages in apt-get: gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, libgdbm-dev, libncurses5-dev, bison, libffi-dev.
 
