@@ -11,13 +11,14 @@ For this installation, we're going to go all out and install Ruby on Rails with 
 
 ```
 cd ~
-gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3  # Note: If this fails, try running it again.
-curl -SL https://get.rvm.io | bash -s stable               # Install Ruby.
-echo "source ~/.profile" >> ~/.bash_profile                # A new version of RVM appears to create the export paths for RVM now.
-source ~/.rvm/scripts/rvm                                  # Activate RVM
-rvm requirements                                           # See any dependency requirements. If you are installing from cygwin, look up the missing software in the cygwin setup program
+gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3  # 1. Note: If this fails, try running it again.
+curl -SL https://get.rvm.io | bash -s stable --ruby        # 2. Install Ruby. Don't forget the "--ruby" part! If you don't include it, you'll just have RVM stuff installed but not Ruby.
+echo "source ~/.profile" >> ~/.bash_profile                # 3. A new version of RVM appears to create the export paths for RVM now.
+source ~/.rvm/scripts/rvm                                  # 4. Activate RVM
+rvm requirements                                           # 5. See any dependency requirements. If you are installing from cygwin, look up the missing software in the cygwin setup program. Try this step until "Requirements installation successful."
 
 # echo 'export PATH="$PATH:$HOME/.rvm/bin"' >> ~/.profile    # Add the RVM path to $PATH (Not necessary anymore since it's already done in an earlier step.)
+ruby --version                                             # 6. Check what version of ruby is installed if ruby is not found, something went wrong.
 ```
 
 In lieu of using the `--rails` argument in the curl command, I recommend running `gem install rails` later.  This would be recommended if you are thinking about using Jekyll instead of Ruby on Rails or if you are installing Ruby for Raspberry Pi.
