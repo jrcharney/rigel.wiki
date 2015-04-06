@@ -22,6 +22,8 @@ rvm requirements                                           # See any dependency 
 
 In lieu of using the `--rails` argument in the curl command, I recommend running `gem install rails` later.  This would be recommended if you are thinking about using Jekyll instead of Ruby on Rails or if you are installing Ruby for Raspberry Pi.
 
+For Cygwin, if a couple of the requirements for the `rvm requirements` step is to install `mingw64-i686-gcc, mingw64-x86_64-gcc`, install `mingw64-i686-gcc-core, mingw64-x86_64-gcc-core, mingw64-i686-g++, mingw64-x86_64-g++`, but none of the packages for Ada, Fortran, or ObjC.  Those files are corrupt apparently.
+
 NOTE: RVM will look for these packages in apt-get: gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, libgdbm-dev, libncurses5-dev, bison, libffi-dev.
 
 TODO: Show how to write a ruby script end execute it.
