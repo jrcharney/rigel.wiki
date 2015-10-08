@@ -38,6 +38,7 @@ Basically, `cmake` replaces the need to create a `configure` script by making on
 ## See Also
 * [Make](Make)
 * [SCons](SCons)
+* [Qmake](Qt5 for Raspberry Pi)
 * [Apt-get](Apt-get)
 
 ## External Links
