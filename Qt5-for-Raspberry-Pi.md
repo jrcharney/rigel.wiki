@@ -141,6 +141,33 @@ On that last step, you should see a dice face. Use your mouse to drag the shape 
 
 You should be all set up to use Qt5 now.  I'm using it to get [GQRX](GQRX) running for my Software Defined Radio.
 
+## Checking the output files.
+
+Once in a while you'll want to check in on those `output` files while compiling.  You can do that as it is compling, just do it in another terminal window.
+
+The simplest command for checking on things is `tail`.  The `tail` command will return the last 10 lines.  You'll definitely want to do this instead of using `cat`.
+
+```
+tail output
+```
+
+What about the `output_make` file?  Often it will mix the file it working on with the arguments that are being used to compile each file.  Sometimes it will use `gcc`, sometimes it will use `g++`, sometimes it will use `make`, or it will use one of those previous three with the `/usr/bin/` path.  As much as I would have liked to share a single answer to this, just using `tail output_make` is still better.  However, `gawk` gives us something to work with.
+
+```
+tail output_make
+tail output_make | awk -F" " '/^g[c+]+/{print $NF}'
+tail output_make | awk -F" " '/^\/usr\/bin\/g[c+]+/{print $NF}'
+```
+
+You could also check the sizes of the files while they are working.  Here's what I had when all three of these were done.
+
+```
+$ ls -lh output*
+-rw-r--r-- 1 pi pi 136K Oct  5 16:53 output
+-rw-r--r-- 1 pi pi  13M Oct  7 04:46 output_make
+-rw-r--r-- 1 pi pi 919K Oct  7 07:54 output_make_install
+```
+
 ## Resources
 * https://www.qt.io/
 * https://wiki.qt.io/Native_Build_of_Qt5_on_a_Raspberry_Pi
