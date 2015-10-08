@@ -144,6 +144,7 @@ You should be all set up to use Qt5 now.  I'm using it to get [GQRX](GQRX) runni
 ## Resources
 * https://www.qt.io/
 * https://wiki.qt.io/Native_Build_of_Qt5_on_a_Raspberry_Pi
+* https://github.com/meta-qt5/qtbase/blob/b5.0.1/configure
 
 ## See Also
 * [Cmake](Cmake)
