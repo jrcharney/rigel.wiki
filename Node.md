@@ -3,16 +3,31 @@ __Node.js__, or just __Node__, is an open source, cross-platform runtime environ
 ## Installing Node
 Node requires [GCC](GCC), [Make](Make), and [Python](Python).  If you are using [Linux](Linux), you should already have these things.
 
+_**Good News Everyone!  New and better instructions!**_
+
+Thanks to the recent handover of Node from Joyent to the Linux Foundation, installing Node onto Raspberry Pi is no longer the neglected hell that it once was.  In fact, the instructions are so easy.
+
+At the time of this latest update (10/8/2015), the latest stable version of Node is v4.1.2 
+
+For Raspberry Pi 2, you are using the newer ARMv7l architecture, so follow these instructions.
+
 ```
 cd ~/Software
-curl -SL http://nodejs.org/dist/v0.10.36/node-v0.10.36.tar.gz | tar xzv
-cd node-v0.10.36/
-./configure --without-snapshot && make && sudo make install && sudo  ldconfig
+curl -SL https://nodejs.org/dist/latest/node-v4.1.2-linux-armv7l.tar.xz | tar xzv
+cd node-v4.1.2-linux-armv7l/
+sudo cp -R * /usr/local
 ```
 
-The `--without-snapshot` option is required so that `node` does not Segmentation Fault when it runs.
 
-I would also not recomment putting it anywhere else but in the `/usr` or `/usr/local` directories.  I tried putting it in `/opt` but the system couldn't find `node`.  It would probably require some modification of the `$PATH` option.
+For Raspberry Pi B+ users, you are using the older ARMv6l architecture, so follow these instructions.
+```
+cd ~/Software
+curl -SL https://nodejs.org/dist/latest/node-v4.1.2-linux-armv6l.tar.xz | tar xzv
+cd node-v4.1.2-linux-armv6l/
+sudo cp -R * /usr/local
+```
+
+That's it! No more meddling with the dot files, just download, change directories, copy everything, and RUN!
 
 TODO: show code examples here
 
