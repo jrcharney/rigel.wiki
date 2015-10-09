@@ -65,3 +65,4 @@ TODO: Explain what NPM packages are, which ones are popular and why they are so.
 * https://www.npmjs.com/
 * http://forum.odroid.com/viewtopic.php?f=52&t=6548 - Fixing the Segmentation Fault bug for Node on ODroid
 * https://nodejs.org/dist/latest/
+* http://www.instructables.com/id/Easy-NodeJS-WebSockets-LED-Controller-for-Raspberr/
