@@ -112,7 +112,7 @@ If you've made it this far, congratulations! You are just a few steps away from 
 
 ```
 # Set up Qt5
-export LD_LIBRARY_PATH=/usr/local/qt5/lib/
+# export LD_LIBRARY_PATH=/usr/local/qt5/lib/   # UPDATE: THIS DOES NOTHING! DON'T ADD IT! And every says "DON'T!"
 export PATH="$PATH:/usr/local/qt5/bin"
 ```
 
