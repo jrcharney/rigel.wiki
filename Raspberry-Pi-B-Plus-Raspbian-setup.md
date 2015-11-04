@@ -1,4 +1,5 @@
-A **Raspberry Pi** is a 
+UPDATE: Anything about the Wifi should be ignored.  Install wicd-curses!
+
 
 ## But what about the Raspberry Pi 2?
 
