@@ -2,6 +2,67 @@ TODO: I want to ad a section about [Jekyll](http://jekyllrb.com/) later.
 
 __Ruby__ is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
 
+## Removing the other stuff with the good stuff
+One of my pet peeves with Linux distributions is that a lot of the binaries, even when you run `sudo apt-get update && sudo apt-get upgrade` the software you need to be upgraded is never upgraded to the latest stable binary like it should be.  I mean, what the heck is the version of Ruby on Raspberry Pi STILL doing using Ruby 1.9.1 or 1.9.3 or even 2.1?  As of this wrting, we are at 2.2.3, and that was upgraded a few months ago.  That's how long it's been since Matz and his team had to fix something.
+
+So what's install that really shouldn't be?
+```
+$ dpkg-query -l | grep -i "ruby"
+ii  libruby1.9.1             1.9.3.484-2        armhf     Libraries necessary to run Ruby 1.9.1
+ii  libruby1.9.1-dbg         1.9.3.484-2        armhf     Debugging symbols for Ruby 1.9.1
+ii  libruby2.1:armhf         2.1.5-2+deb8u2     armhf     Libraries necessary to run Ruby 2.1
+ii  libtcltk-ruby1.9.1       1.9.3.484-2        armhf     Tcl/Tk interface for Ruby 1.9.1
+ii  ri1.9.1                  1.9.3.484-2        all       Ruby Interactive reference (for Ruby 1.9.1)
+ii  ruby                     1:2.1.5+deb8u1     all       Interpreter of object-oriented scripting language Ruby (default version)
+ii  ruby1.9.1                1.9.3.484-2        armhf     Interpreter of object-oriented scripting language Ruby
+ii  ruby1.9.1-dev            1.9.3.484-2        armhf     Header files for compiling extension modules for the Ruby 1.9.1
+ii  ruby1.9.1-examples       1.9.3.484-2        all       Examples for Ruby 1.9
+ii  ruby1.9.1-full           1.9.3.484-2        all       Ruby 1.9.1 full installation
+ii  ruby1.9.3                1.9.3.484-2        all       Interpreter of object-oriented scripting language Ruby, version 1.9.3
+ii  ruby2.1                  2.1.5-2+deb8u2     armhf     Interpreter of object-oriented scripting language Ruby
+ii  rubygems-integration     1.8                all       integration of Debian Ruby packages with Rubygems
+```
+
+What happens when we try to remove it?
+
+```
+$ sudo apt-get remove ruby*
+...
+The following packages were automatically installed and are no longer required:
+  javascript-common libboost-atomic1.55.0 libboost-filesystem1.55.0 libboost-program-options1.55.0
+  libboost-regex1.55.0 libboost-thread1.55.0 libcwiid1 libfftw3-single3 libjs-jquery libjs-prettify
+  libqscintilla2-11 libqscintilla2-l10n libqt4-network libqt4-xmlpatterns libqtwebkit4 libscsynth1
+  libyaml-0-2 supercollider supercollider-common supercollider-ide supercollider-language
+  supercollider-server supercollider-supernova
+Use 'apt-get autoremove' to remove them.
+The following packages will be REMOVED:
+  libruby1.9.1 libruby1.9.1-dbg libruby2.1 libtcltk-ruby1.9.1 ri1.9.1 ruby ruby1.9.1 ruby1.9.1-dev
+  ruby1.9.1-examples ruby1.9.1-full ruby1.9.3 ruby2.1 rubygems-integration sonic-pi
+0 upgraded, 0 newly installed, 14 to remove and 1 not upgraded.
+After this operation, 163 MB disk space will be freed.
+Do you want to continue? [Y/n]
+```
+
+Before deleting anything, look to see what it is used for first.
+
+The following packages were automatically installed and are no longer required:
+  javascript-common libcwiid1 libfftw3-single3 libjs-jquery libjs-prettify libscsynth1
+
+The following packages will be REMOVED:
+  libruby1.9.1 libruby1.9.1-dbg libruby2.1 libtcltk-ruby1.9.1 ri1.9.1 ruby ruby1.9.1 ruby1.9.1-dev
+  ruby1.9.1-examples ruby1.9.1-full ruby1.9.3 ruby2.1 rubygems-integration
+
+
+Here's what we do know.
+* We can remove `sonic-pi` (Found at the [Sonic Pi](http://sonic-pi.net/) website) and reinstall it later, possibly with a better version of it.
+* We can remove `libscsynth1 supercollider supercollider-common supercollider-ide supercollider-language
+  supercollider-server supercollider-supernova` (Found at the [Supercollider](http://supercollider.github.io/) website) with `sudo apt-get autoremove` and reinstall that later.
+* We could remove `libboost-atomic1.55.0 libboost-filesystem1.55.0 libboost-program-options1.55.0
+  libboost-regex1.55.0 libboost-thread1.55.0` as well as anything else `libboost` later and replace it with a newer version of the [Boost C++ library](http://www.boost.org/) later.
+* We could remove `libyaml-0-2` with a better version of it from the [YAML](http://yaml.org/) website.  There's a good chance it could also be included with our new Ruby install as a gem.
+* We could remove `libqscintilla2-11 libqscintilla2-l10n`. According to the [QScintilla](https://www.riverbankcomputing.com/software/qscintilla/intro) website, QScintilla is a Qt port of [Scintilla](http://www.scintilla.org/).  Consider also looking at the [Qt5 for Raspberry Pi](Qt5 for Raspberry Pi) page of this wiki to attempt to replace the Qt4 packages `libqt4-network libqt4-xmlpatterns libqtwebkit4`
+* The following packages I still need to make a decision on, but I assure you I will have a response shortly. `javascript-common libcwiid1 libfftw3-single3 libjs-jquery libjs-prettify`
+
 ## Install Ruby using RVM
 The easiest way to install RVM, which is also the easiest way to install [Ruby on Rails](Ruby on Rails) and [JRuby](JRuby), a Ruby implementation built ontop of the Java Virtual Machine.
 
