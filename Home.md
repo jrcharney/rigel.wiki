@@ -1,3 +1,7 @@
+# DECOMISSIONING!
+
+This repo will be decommissioned soon in favor of the [Hacktop](https://github.com/jrcharney/hacktop) project.  But don't worry. Like the GitHub website, it too will be in a sleeker, more organized format.
+
 __Welcome to the Rigel wiki!__
 
 ## About Rigel
