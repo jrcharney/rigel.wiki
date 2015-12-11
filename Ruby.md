@@ -1,3 +1,5 @@
+> **THIS PAGE IS OBSOLETE!** I've moved on to the Hacktop project.  See the article for installing Ruby for Raspberry Pi 2 [here](https://github.com/jrcharney/hacktop/wiki/Ruby).
+
 TODO: I want to ad a section about [Jekyll](http://jekyllrb.com/) later.
 
 __Ruby__ is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
